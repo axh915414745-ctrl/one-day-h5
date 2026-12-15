@@ -1,0 +1,20 @@
+/* 原有字体、白字与版式保留，只增加逐句推进提示。 */
+.story-line{opacity:1!important;animation:none!important;transform:none!important;}
+.story-line[data-story-visible=false]{opacity:0!important;pointer-events:none!important;}
+.story-line[data-story-visible=true]{pointer-events:auto;cursor:pointer;}
+.story-can-advance::after{content:'轻点画面，下一句 ›';display:block;position:absolute;left:0;bottom:-22px;color:inherit;opacity:.8;font-size:11px;line-height:18px;text-shadow:inherit;font-weight:400;white-space:nowrap;}
+.story-line:focus-visible{outline:1px dashed #fff9;outline-offset:5px;border-radius:3px;}
+.passive-help .help-trigger{animation:none!important;}
+/* 书页上的箭头同时可点、可向左拖动。 */
+.book-turn{right:0;top:34%;bottom:auto;width:68%;height:49%;touch-action:none;}
+.book-turn::before{display:none;}
+.book-turn svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none;filter:drop-shadow(0 1px 2px #fff9);}
+.book-guide-halo{fill:none;stroke:#fffbed;stroke-width:6;stroke-linecap:round;opacity:.8;}
+.book-guide-line,.book-guide-head{fill:none;stroke:#7c8e75;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+.book-guide-line{stroke-dasharray:6 7;animation:bookArrowFlow 2.2s linear infinite;}
+.book-turn>span{right:4px;top:100%;width:200px;color:#fffdf1;}
+.book-surface.is-dragging .book-leaf{visibility:visible;animation:none;transform:rotateY(var(--book-drag,0deg));}
+@keyframes bookArrowFlow{to{stroke-dashoffset:26;}}
+.lunch-integrated{background:#e8e3d9!important;}
+.lunch-frame{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:1;background:#e8e3d9;}
+@media(prefers-reduced-motion:reduce){.book-guide-line{animation:none;}}

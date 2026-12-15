@@ -1,0 +1,64 @@
+.ep-page{z-index:15;opacity:0;pointer-events:none;transition:opacity .95s ease!important;background:#f8f3e7;background-image:radial-gradient(#d6c29935 .6px,transparent .8px),radial-gradient(ellipse at 6% 26%,#bdd0dc38,transparent 32%),radial-gradient(ellipse at 95% 70%,#bed1d63a,transparent 30%),radial-gradient(circle at 76% 14%,#e8cf9440,transparent 14%);background-size:7px 7px,100% 100%,100% 100%,100% 100%}
+.stage[data-current="15"] .ep-page{pointer-events:auto}
+.ep-scroll{height:100%;overflow:hidden;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#c9ad79 transparent}
+.ep-page.wall-ready .ep-scroll{overflow-y:auto}
+.ep-hero{height:180px;position:relative;pointer-events:none}
+.ep-box{position:absolute;z-index:4;top:calc(50dvh - 90px);left:50%;width:136px;height:97px;opacity:0;transform:translate(-50%,80px) scale(.92);transition:top .85s cubic-bezier(.22,.61,.36,1),opacity .7s ease,transform .7s cubic-bezier(.22,.61,.36,1);filter:drop-shadow(0 12px 16px #66513a38)}
+.ep-page.box-visible .ep-box{opacity:1;transform:translate(-50%,0) scale(1)}
+.ep-page.wall-placing .ep-box{top:19px;transform:translate(-50%,0) scale(.66)}
+.ep-box-body{position:absolute;z-index:2;inset:30px 0 0;border:2px solid #ad8357;border-radius:11px 11px 18px 18px;background:repeating-linear-gradient(4deg,#d7a76d 0 4px,#d3a06a 4px 6px,#e1b680 6px 13px);box-shadow:inset 0 4px 9px #fff7e188,inset 0 -7px 11px #875c3733}
+.ep-box-body svg{position:absolute;left:50%;top:50%;width:36px;height:30px;transform:translate(-50%,-50%);fill:none;stroke:#806a50;stroke-width:2.2;opacity:.75}
+.ep-box-lid{position:absolute;z-index:3;top:14px;left:-6px;width:148px;height:34px;border:2px solid #ad8357;border-radius:12px;background:repeating-linear-gradient(3deg,#dcb07c 0 5px,#e8c595 5px 10px);transform-origin:50% 90%;transition:transform .62s ease}
+.ep-page.box-open .ep-box-lid{transform:translateY(-16px) rotate(-9deg)}
+.ep-box-glow{position:absolute;z-index:1;left:12%;right:12%;top:25px;height:40px;background:radial-gradient(ellipse,#eed49d90,transparent 72%);opacity:0;transition:opacity .6s ease}
+.ep-page.box-open .ep-box-glow{opacity:1}
+.ep-page.box-shake .ep-box{animation:ep-box-nudge .35s ease-in-out}
+@keyframes ep-box-nudge{0%,100%{rotate:0deg}35%{rotate:-1deg}70%{rotate:1deg}}
+.ep-memory-field{position:absolute;inset:0;z-index:3;pointer-events:none}
+.ep-memory{position:absolute;left:var(--x);top:var(--y);width:21vw;max-width:85px;aspect-ratio:3/4;padding:3px;border:1px solid #dcc79f;border-radius:7px;background:#fffaf0;box-shadow:0 4px 12px #574e3b29;opacity:0;transform:rotate(var(--r)) scale(.7)}
+.ep-memory img{display:block;width:100%;height:100%;object-fit:cover;border-radius:4px}
+.ep-opening-copy{position:absolute;z-index:5;left:5%;right:5%;top:24dvh;display:grid;gap:15px;text-align:center;color:#506273;font:500 clamp(17px,4.8vw,22px)/1.5 'Microsoft YaHei',sans-serif;text-shadow:0 2px 8px #fffaf0;pointer-events:none}
+.ep-opening-copy span{opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .6s ease}
+.ep-page.opening-one .ep-opening-copy span:first-child,.ep-page.opening-two .ep-opening-copy span:last-child{opacity:1;transform:translateY(0)}
+.ep-page.wall-placing .ep-opening-copy{opacity:0;transition:opacity .4s ease}
+.ep-wall-heading{padding:9px 14px 0;text-align:center;opacity:0;transition:opacity .45s ease}
+.ep-page.wall-placing .ep-wall-heading{opacity:1}
+.ep-wall-heading h2{margin:0;color:#4d6170;font:700 clamp(20px,5.4vw,26px)/1.4 'Microsoft YaHei',sans-serif}
+.ep-wall-heading p{margin:6px 0 0;color:#78818a;font-size:13px}
+.ep-card-wall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;padding:20px 16px 36px}
+.ep-card-thumb{position:relative;display:block;width:100%;aspect-ratio:3/4;padding:0;border:1px solid #d4bd94;border-radius:12px;background:#fbf6e8;box-shadow:0 5px 14px #6f60452b;opacity:0;cursor:pointer;overflow:hidden;touch-action:manipulation}
+.ep-card-thumb.landed{opacity:1}
+.ep-card-thumb:focus-visible{outline:3px solid #cfac67;outline-offset:3px}
+.ep-card-thumb>img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+.ep-card-thumb.viewed::after{content:'';position:absolute;right:8px;bottom:8px;width:7px;height:7px;border-radius:50%;background:#c5a66d;box-shadow:0 0 0 2px #fff9}
+.ep-mini-viewport{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.ep-mini-card{position:absolute;left:0;top:0;width:360px;height:480px;transform-origin:top left;transform:scale(var(--mini-scale,.42));border:1px solid #cfbb97;border-radius:24px;background:#fbf6e8;background-image:radial-gradient(#9b826b17 .7px,transparent .9px),linear-gradient(130deg,#fffaf1,#f6eddb);background-size:6px 6px,100% 100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:25px;color:#4b607b;text-align:center}
+.ep-mini-card .card-tag{font-size:15px}.ep-mini-card h2{font-size:27px;line-height:1.4;margin:0}.ep-mini-card .card-illustration{max-height:48%;max-width:94%;object-fit:contain}.ep-mini-card .card-flip-hint{font-size:13px}
+.ep-footer{padding:18px 9% max(48px,env(safe-area-inset-bottom));text-align:center;color:#536674;opacity:0;transition:opacity .5s ease}
+.ep-page.wall-ready .ep-footer{opacity:1}
+.ep-footer p{margin:0 0 17px;font:400 clamp(16px,4.2vw,20px)/1.75 'Microsoft YaHei',sans-serif}
+.ep-footer .ep-final-line{font-weight:600;font-size:clamp(19px,5vw,23px);margin:45px 0 36px}
+.ep-welfare-button{width:78%;min-height:60px;border:1px solid #c49d58;border-radius:26px;background:#c6a566;color:#fffdf5;font:600 clamp(16px,4.2vw,19px)/1.35 'Microsoft YaHei',sans-serif;box-shadow:0 5px 14px #75634436;cursor:pointer}
+.ep-welfare-button:active{transform:scale(.97)}.ep-welfare-button:focus-visible{outline:3px solid #6e85a0;outline-offset:3px}
+.ep-footer small{display:block;margin-top:12px;color:#8b9296;font-size:11px}.ep-welfare-notice{min-height:24px;margin:10px 0 0!important;color:#607481;font-size:13px!important}
+.ep-modal[hidden]{display:none}.ep-modal{position:absolute;inset:0;z-index:50;display:grid;place-items:center;padding:14px;isolation:isolate}
+.ep-modal-shade{position:absolute;inset:0;background:rgba(20,24,27,.62);opacity:0;transition:opacity .48s ease}
+.ep-modal.visible .ep-modal-shade{opacity:1}
+.ep-modal-card{position:relative;z-index:1;width:min(88%,calc(82dvh * .75));aspect-ratio:3/4;max-height:82dvh;perspective:1200px;transform-origin:center}
+.ep-modal-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.22,.61,.36,1);cursor:pointer}
+.ep-modal.flipped .ep-modal-inner{transform:rotateY(180deg)}
+.ep-modal-face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;background:#fbf6e8;box-shadow:0 15px 38px #111a2e55}
+.ep-modal-back{transform:rotateY(180deg);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin}
+.ep-modal-face>img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+.ep-modal-back>img{height:auto;min-height:100%;object-fit:contain;object-position:top center}
+.ep-modal-face.card-face{border-radius:20px;padding:clamp(13px,3.5vw,23px)}
+.ep-modal-face.card-back{display:flex}
+.ep-modal-close{position:absolute;z-index:3;right:5px;top:max(14px,env(safe-area-inset-top));width:38px;height:38px;border:1px solid #e8d8bb;border-radius:50%;background:#fffaf0;color:#665849;font:26px/1 'Microsoft YaHei',sans-serif;box-shadow:0 3px 10px #151b2533;cursor:pointer}
+.ep-page.modal-open .ep-scroll{overflow:hidden}
+.stage[data-current="15"] .ambient-toggle,.stage[data-current="15"] .collected-card{display:none!important}
+@media(prefers-reduced-motion:reduce){.ep-memory,.ep-card-thumb,.ep-box{animation:none!important;transition-duration:.15s!important}.ep-modal-inner{transition:none}.ep-modal.flipped .ep-modal-front{opacity:0}.ep-modal.flipped .ep-modal-back{transform:none;opacity:1}.ep-modal-back{transform:none;opacity:0}.ep-modal .ep-modal-face{backface-visibility:visible}}
+
+.ep-mini-card h2 {
+ width:100%;min-height:2.7em;font-size:23px;line-height:1.35;
+ text-wrap:balance;overflow-wrap:normal;
+}

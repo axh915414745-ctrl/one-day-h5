@@ -1,0 +1,157 @@
+/* 共用食堂篇的卡片宽高；vw 与竖屏画布宽度同时约束，主页面和食堂内页得到相同尺寸。 */
+:root{
+ --shared-help-width:min(360px,84vw,47.25dvh);
+ --shared-help-height:min(480px,80dvh);
+}
+#reflectionDialog.morning-help{
+ width:var(--shared-help-width);
+ height:var(--shared-help-height);
+ max-width:none;
+ max-height:none;
+}
+#reflectionDialog.morning-help .help-stack,
+#reflectionDialog.morning-help .help-flip{
+ width:100%;height:100%;min-height:0;
+}
+#reflectionDialog.morning-help .help-face{border-radius:24px;}
+#reflectionDialog.morning-help .help-front{padding:clamp(16px,3dvh,23px) 20px;}
+#reflectionDialog.morning-help .help-question{min-height:0;flex-shrink:0;margin:clamp(10px,3dvh,27px) 0 12px;}
+#reflectionDialog.morning-help .help-illustration{flex:1;min-height:0;max-height:44%;height:auto;object-fit:contain;}
+#reflectionDialog.morning-help .help-flip-hint{flex-shrink:0;padding-top:12px;}
+.help-card-frame{
+ width:var(--shared-help-width);
+ height:var(--shared-help-height);
+}
+.help-card-close{top:calc(-1 * min(45px,calc(10dvh - 8px)));}
+.choice-child-face{object-fit:contain;}
+
+/* 上午的章节卡与下午的章节卡共用视觉规范。 */
+#reflectionDialog.morning-help .help-face,
+#helpCard .card-face,
+.ep-modal .card-face {
+  border:1px solid #d8cfb5;
+  border-radius:24px;
+  background:linear-gradient(145deg,#fffdf6,#f6efd9);
+  color:#435a4c;
+  box-shadow:0 12px 28px #312e222e;
+}
+#helpCard .card-face::before,.ep-modal .card-face::before { display:none; }
+#reflectionDialog.morning-help .help-badge,
+#helpCard .card-tag,.ep-modal .card-tag {
+  background:#c9ad68;color:#fffdf3;font-size:13px;font-weight:400;
+  line-height:1.4;padding:5px 12px;letter-spacing:1px;border-radius:20px;
+}
+#reflectionDialog.morning-help .help-question,
+#helpCard .card-front h2,.ep-modal .card-front h2 {
+  color:#435a4c;font-size:clamp(20px,5.5vw,24px);line-height:1.55;font-weight:400;
+}
+#helpCard .card-face,.ep-modal .card-face { font-family:"ZCOOL KuaiLe",sans-serif; }
+#helpCard .card-front { justify-content:flex-start;gap:14px;padding:clamp(16px,3dvh,23px) 20px; }
+#helpCard .card-front .card-illustration { width:88%;height:44%;max-height:44%;object-fit:contain; }
+#helpCard .card-front .card-flip-hint { margin-top:auto; }
+#helpCard .card-front .card-flip-hint,
+#reflectionDialog.morning-help .help-flip-hint { font-size:12px;color:#6f6654; }
+#helpCard .card-back {
+  padding:18px 20px;overscroll-behavior:contain;scrollbar-width:thin;
+}
+#helpCard .card-back h3,.ep-modal .card-back h3 { color:#435a4c;font-size:17px;font-weight:400; }
+#helpCard .card-back p,#helpCard .care-step span { color:#4c554a;font-size:14px;line-height:1.55; }
+#helpCard .care-step { border-color:#ded7bd;background:#f7f3e5; }
+#helpCard .card-back .card-flip-hint { color:#6f6654;min-height:32px;flex-shrink:0;cursor:pointer; }
+
+/* Shared chapter-card layout, including compact afternoon variants. */
+#reflectionDialog.morning-help .help-front,
+#helpCard .card-front {
+ display:grid;
+ grid-template-rows:auto auto minmax(0,1fr) auto;
+ justify-content:stretch;
+ justify-items:center;
+ align-items:center;
+ gap:12px;
+ padding:22px 20px 18px;
+}
+#reflectionDialog.morning-help .help-front .help-question,
+#helpCard .card-front h2 { margin:0; min-height:0; text-align:center; }
+#reflectionDialog.morning-help .help-front .help-illustration,
+#helpCard .card-front .card-illustration {
+ width:100%;height:100%;max-height:100%;min-height:0;
+ object-fit:contain;mix-blend-mode:multiply;
+}
+#reflectionDialog.morning-help .help-front .help-flip-hint,
+#helpCard .card-front .card-flip-hint {
+ display:flex;align-items:center;justify-content:center;
+ width:100%;min-height:36px;padding:6px;margin:0;
+ border-radius:12px;background:#e8eddf;color:#435a4c;
+ font-size:13px;line-height:1.35;text-align:center;
+}
+#helpCard .card-front .card-flip-hint svg { display:none; }
+#reflectionDialog.morning-help .help-front .help-badge,
+#helpCard .card-front .card-tag {
+ background:#526b59;color:#fffdf3;
+}
+#reflectionDialog.morning-help .help-reading .help-tips > div,
+#helpCard .card-back .care-step {
+ display:grid;grid-template-columns:38px minmax(0,1fr);align-items:center;
+ gap:9px;min-height:48px;padding:5px 8px;border:1px solid #dce3d3;
+ border-radius:11px;background:#eef2e8;
+}
+#reflectionDialog.morning-help .help-tips img,
+#helpCard .card-back .care-step svg { width:35px;height:35px; }
+
+/* The collected cards use the same faces as the chapter cards. */
+.ep-modal .ep-modal-card {width:var(--shared-help-width);height:var(--shared-help-height);max-height:none;}
+.ep-modal .card-front {display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;justify-items:center;align-items:center;gap:12px;padding:22px 20px 18px;}
+.ep-modal .card-front h2 {margin:0;text-align:center;}
+.ep-modal .card-front .card-illustration {width:100%;height:100%;max-height:100%;min-height:0;object-fit:contain;mix-blend-mode:multiply;}
+.ep-modal .card-front .card-tag,.ep-mini-card .card-tag {background:#526b59;color:#fffdf3;}
+.ep-modal .card-front .card-flip-hint {display:grid;place-items:center;width:100%;min-height:36px;background:#e8eddf;color:#435a4c;border-radius:12px;font-size:13px;}
+.ep-modal .card-back {padding:18px 20px;overflow-y:auto;}
+.ep-modal .help-reading {font-size:14px;line-height:1.55;}
+.ep-modal .help-reading h3,.ep-modal .help-reading h4 {margin:10px 0 6px;}
+.ep-modal .help-theory {padding:8px;background:#eef2e8;border-radius:10px;}
+.ep-modal .help-tips > div {display:grid;grid-template-columns:35px 1fr;gap:9px;align-items:center;margin:6px 0;padding:5px 8px;background:#eef2e8;border:1px solid #dce3d3;border-radius:11px;}
+.ep-modal .help-tips img {width:35px;height:35px;object-fit:contain;}
+.ep-modal .help-references a {display:block;overflow-wrap:anywhere;color:#435a4c;}
+.ep-modal .ep-return-face {margin:12px auto 0;padding:6px 12px;border:0;border-radius:10px;background:#e8eddf;cursor:pointer;}
+
+/* Back faces follow the afternoon card's type hierarchy. */
+#reflectionDialog.morning-help .help-reading,
+#helpCard .card-back,
+.ep-modal .card-back {font-family:"ZCOOL KuaiLe","Microsoft YaHei",sans-serif;}
+#reflectionDialog.morning-help .help-reading :is(h3,h4),
+#helpCard .card-back h3,
+.ep-modal .card-back :is(h3,h4) {
+ color:#435a4c;font-size:17px;font-weight:400;line-height:1.4;
+}
+#reflectionDialog.morning-help .help-reading p,
+#helpCard .card-back :is(p,.care-step span),
+.ep-modal .card-back :is(p,.care-step span) {
+ color:#4c554a;font-size:14px;line-height:1.55;
+}
+#reflectionDialog.morning-help .help-back .help-theory,
+.ep-modal .help-theory {padding:0;margin:0 0 10px;background:none;border:0;}
+#reflectionDialog.morning-help .help-reading .help-note,
+.ep-modal .card-back .help-note {font-size:11px;}
+
+/* Match back-face action labels and reading widths. */
+#reflectionDialog.morning-help .help-turn-back,
+#helpCard .card-back .card-flip-hint,
+.ep-modal .card-back .card-flip-hint {
+ box-sizing:border-box;display:flex;align-items:center;justify-content:center;
+ min-height:36px;width:100%;padding:6px 10px;text-align:center;
+ border:0;border-radius:12px;background:#e8eddf;color:#435a4c;
+ font:13px/1.35 "ZCOOL KuaiLe","Microsoft YaHei",sans-serif;
+}
+#reflectionDialog.morning-help .help-explanation,
+.ep-modal .help-explanation,
+#helpCard .card-back p,
+.ep-modal .card-back > p {margin:8px 0 12px;}
+
+/* Stable Latin glyphs for option markers, including subset-font layouts. */
+body .choice-options button > span:first-child,
+body .quiz-option .option-letter,
+body .pg-peer-option .pg-peer-letter {
+ font-family:Arial,sans-serif!important;
+ font-weight:600;
+}
+.stage:has(.help-card-overlay:not([hidden])) #quiz {visibility:hidden;pointer-events:none;}

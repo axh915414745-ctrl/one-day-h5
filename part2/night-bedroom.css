@@ -1,0 +1,121 @@
+.night-bedroom-page{z-index:14;opacity:0;pointer-events:none;transition:opacity .9s ease!important;background:#6577a2;isolation:isolate}
+.stage[data-current="14"] .bus-home-page{opacity:0!important;transition:opacity .9s ease!important;pointer-events:none}
+.stage[data-current="14"]{overflow:clip}
+.stage[data-current="14"] .night-bedroom-page{pointer-events:auto}
+.night-bedroom-art{width:100%;height:100%;object-fit:fill}
+.night-boy-lift{position:absolute;inset:0;z-index:1;pointer-events:none}
+.night-boy-breath{position:absolute;inset:0;background:url('assets/night-bedroom.png') center/100% 100% no-repeat;mask-image:radial-gradient(ellipse 31% 36% at 47% 46%,#000 45%,transparent 78%);animation:night-breathe 2.8s ease-in-out infinite alternate;transition:opacity .8s ease}
+.night-gaze-art{z-index:2;mask-image:radial-gradient(ellipse 25% 15% at 41% 37%,#000 50%,transparent 100%);opacity:0;transition:opacity .9s ease!important}
+.night-bedroom-page.gaze-lift .night-gaze-art{opacity:1}
+.night-bedroom-page.gaze-lift .night-boy-breath{opacity:0}
+@keyframes night-breathe{from{transform:translateY(1px)}to{transform:translateY(-1px)}}
+.night-lamp-glow{position:absolute;z-index:3;left:-5%;top:60%;width:29%;height:20%;background:radial-gradient(ellipse at 43% 47%,rgba(255,244,178,.42),rgba(255,218,139,.18) 40%,transparent 72%);mix-blend-mode:screen;pointer-events:none;animation:night-lamp-breathe 3.2s ease-in-out infinite alternate}
+@keyframes night-lamp-breathe{from{opacity:.90}to{opacity:1}}
+.night-bedroom-ui{position:absolute;left:4%;bottom:20px;z-index:5;width:92%;pointer-events:none}
+.night-bedroom-thought{margin:0;padding:14px 16px;border:1px dashed #cfbd98;border-radius:22px;background:rgba(255,250,239,.91);color:#5d6574;font:400 clamp(16px,2.3vh,21px)/1.55 'Microsoft YaHei',sans-serif;text-align:left;box-shadow:0 5px 18px rgba(35,37,52,.15);opacity:0;transform:translateY(12px);transition:opacity .55s ease,transform .55s ease}
+.night-bedroom-page.heart-one .night-bedroom-thought{opacity:1;transform:translateY(0)}
+.night-thought-one,.night-thought-two{display:block;overflow:hidden}
+.night-thought-two{max-height:0;opacity:0;transform:translateY(7px);transition:max-height .55s ease,opacity .55s ease,transform .55s ease}
+.night-bedroom-page.heart-two .night-thought-two{max-height:4em;opacity:1;transform:translateY(0)}
+.night-bedroom-page.second-act .night-bedroom-art{filter:blur(2.4px) brightness(.68);transition:filter 1.2s ease}
+.night-memory-dim{position:absolute;inset:0;z-index:3;background:rgba(18,28,49,.14);opacity:0;pointer-events:none;transition:opacity 1.2s ease}
+.night-bedroom-page.second-act .night-memory-dim{opacity:1}
+.night-memory-foreground{position:absolute;inset:0;z-index:4;background:url('assets/night-bedroom-look-up.png') center/100% 100% no-repeat;mask-image:radial-gradient(ellipse 29% 31% at 48% 46%,#000 48%,transparent 82%);opacity:0;pointer-events:none;transition:opacity 1.1s ease}
+.night-bedroom-page.second-act .night-memory-foreground{opacity:1;animation:night-breathe 2.8s ease-in-out infinite alternate}
+.night-bedroom-page.second-act .night-bedroom-ui{opacity:0}
+.night-bedroom-ui{transition:opacity .65s ease}
+.night-memories,.night-words{position:absolute;inset:0;pointer-events:none}
+.night-memories{z-index:5}
+.night-memory{position:absolute;width:37%;height:auto;object-fit:contain;opacity:0;transform:translateY(12px) scale(.72) rotate(var(--angle));transition:opacity .65s ease,transform .65s cubic-bezier(.18,.89,.32,1.2),left .8s ease,top .8s ease,width .8s ease;filter:drop-shadow(0 5px 13px rgba(26,38,59,.13))}
+.night-memory.visible{opacity:.73;transform:translateY(0) scale(1) rotate(var(--angle))}
+.night-memory.floating{animation:night-memory-float var(--float-time) ease-in-out infinite alternate}
+.night-memory-play{left:5%;top:3%;--angle:-6deg;--float-time:4.3s}
+.night-memory-wait{left:61%;top:5%;width:35%;--angle:5deg;--float-time:5s}
+.night-memory-return{left:32%;top:10%;width:36%;--angle:-2deg;--float-time:4.7s}
+@keyframes night-memory-float{from{transform:translateY(0) rotate(var(--angle))}to{transform:translateY(-5px) rotate(calc(var(--angle) + 1deg))}}
+.night-words{z-index:6}
+.night-word-slot{position:absolute;opacity:0;transform:translate3d(0,0,0);transition:transform 1.15s ease,opacity .25s ease}
+.night-word-slot.visible{opacity:1}
+.night-word-card{display:inline-block;white-space:nowrap;padding:6px 10px;border:1px solid rgba(139,160,178,.72);border-radius:13px;background:rgba(250,248,238,.91);box-shadow:0 3px 11px rgba(21,31,52,.13);color:#3e5269;font:500 clamp(14px,2.2vh,18px)/1.25 'Microsoft YaHei',sans-serif;letter-spacing:.025em;transform-origin:center;opacity:0}
+.night-word-slot.visible .night-word-card{animation:night-word-pop .35s cubic-bezier(.18,.89,.32,1.24) both}
+@keyframes night-word-pop{0%{opacity:0;transform:translate3d(var(--burst-x),var(--burst-y),0) scale(.65) rotate(0deg)}70%{opacity:1;transform:translate3d(0,0,0) scale(1.08) rotate(var(--tilt))}100%{opacity:1;transform:translate3d(0,0,0) scale(1) rotate(var(--tilt))}}
+.night-bedroom-page.words-clustered .night-word-slot.visible{transform:translate3d(var(--near-x),var(--near-y),0) rotate(var(--tilt))}
+.night-bedroom-page.words-clustered .night-word-slot.visible .night-word-card{animation:night-word-drift var(--drift-time) ease-in-out infinite alternate}
+@keyframes night-word-drift{from{opacity:1;transform:translate3d(-5px,3px,0) rotate(-2.5deg) scale(.98)}to{opacity:1;transform:translate3d(5px,-4px,0) rotate(2.5deg) scale(1.04)}}
+.word-today{left:5%;top:23%;--burst-x:-35px;--burst-y:-22px;--near-x:42px;--near-y:25px;--tilt:-4deg;--drift-time:2.8s}
+.word-recess{right:5%;top:24%;--burst-x:35px;--burst-y:-28px;--near-x:-43px;--near-y:24px;--tilt:3deg;--drift-time:3.2s}
+.word-me{left:4%;top:32%;--burst-x:-42px;--burst-y:4px;--near-x:50px;--near-y:-22px;--tilt:4deg;--drift-time:2.6s}
+.word-friends{right:4%;top:34%;--burst-x:40px;--burst-y:8px;--near-x:-54px;--near-y:-27px;--tilt:-5deg;--drift-time:3.1s}
+.word-together{left:3%;top:42%;--burst-x:-30px;--burst-y:23px;--near-x:118px;--near-y:12px;--tilt:7deg;--drift-time:2.9s}
+.word-ball{right:7%;top:43%;--burst-x:37px;--burst-y:25px;--near-x:-134px;--near-y:6px;--tilt:-6deg;--drift-time:3.5s}
+.word-wait{left:4%;top:52%;--burst-x:-30px;--burst-y:37px;--near-x:75px;--near-y:-10px;--tilt:-5deg;--drift-time:3.3s}
+.word-happy{right:4%;top:53%;--burst-x:31px;--burst-y:33px;--near-x:-112px;--near-y:-13px;--tilt:6deg;--drift-time:2.7s}
+.night-second-ui{position:absolute;left:4%;bottom:20px;z-index:7;width:92%;pointer-events:none}
+.night-second-thought{margin:0;padding:14px 16px;border:1px dashed #cfbd98;border-radius:22px;background:rgba(255,250,239,.93);color:#536174;font:400 clamp(16px,2.3vh,21px)/1.55 'Microsoft YaHei',sans-serif;text-align:left;box-shadow:0 5px 18px rgba(35,37,52,.15);opacity:0;transform:translateY(12px);transition:opacity .55s ease,transform .55s ease}
+.night-bedroom-page.mind-heart-one .night-second-thought{opacity:1;transform:translateY(0)}
+.night-second-line{display:block;overflow:hidden;max-height:0;opacity:0;transform:translateY(7px);transition:max-height .55s ease,opacity .55s ease,transform .55s ease}
+.night-bedroom-page.mind-heart-one .night-second-line-one,.night-bedroom-page.mind-heart-two .night-second-line-two{max-height:4em;opacity:1;transform:translateY(0)}
+.night-organize-button{left:0;right:0;bottom:calc(100% + 14px);width:100%;z-index:1;visibility:hidden;pointer-events:none}
+.night-bedroom-page.organize-ready .night-organize-button{visibility:visible;pointer-events:auto;animation:after-thought-in .65s ease-out both}
+.night-bedroom-page.third-act .night-second-ui{opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s .5s}
+.night-bedroom-page.third-act .night-words{opacity:0;transition:opacity .55s ease}
+.night-bedroom-page.third-act .night-memory{animation:none;opacity:.72;transform:scale(.78) rotate(0deg)}
+.night-bedroom-page.third-act .night-memory-play{left:4%;top:2%;width:29%}
+.night-bedroom-page.third-act .night-memory-wait{left:35%;top:2%;width:29%}
+.night-bedroom-page.third-act .night-memory-return{left:67%;top:2%;width:29%}
+.night-sentence-builder{position:absolute;left:4%;top:43%;z-index:8;width:92%;padding:13px 11px 12px;border:1px solid rgba(198,181,149,.8);border-radius:22px;background:rgba(255,250,239,.89);box-shadow:0 8px 25px rgba(29,38,55,.16);opacity:0;visibility:hidden;transform:translateY(14px);pointer-events:none;transition:opacity .65s ease,transform .65s ease,visibility 0s .65s}
+.night-bedroom-page.third-act .night-sentence-builder{opacity:1;visibility:visible;transform:translateY(0);transition-delay:.25s,.25s,0s}
+.night-sentence-row{display:flex;justify-content:center;gap:5px;min-height:41px}
+.night-sentence-slot{display:flex;align-items:center;justify-content:center;flex:1;min-width:0;min-height:41px;border:1px dashed rgba(132,155,177,.85);border-radius:11px;background:rgba(241,245,248,.9);color:#405870;font:500 clamp(12px,1.85vh,15px)/1.2 'Microsoft YaHei',sans-serif;white-space:nowrap;transition:background .35s ease,border-color .35s ease,box-shadow .35s ease}
+.night-sentence-slot.current{border-color:#c9aa72;box-shadow:0 0 0 2px rgba(224,195,137,.2)}
+.night-sentence-slot.filled{border-style:solid;border-color:#c9b482;background:#fff7e7;animation:night-slot-glow .72s ease-out 1}
+@keyframes night-slot-glow{0%{box-shadow:0 0 0 0 rgba(231,202,137,.65)}65%{box-shadow:0 0 0 7px rgba(231,202,137,.18)}100%{box-shadow:0 0 0 0 transparent}}
+.night-row-two{width:58%;margin:0 auto;opacity:.46;transition:opacity .4s ease}
+.night-bedroom-page.first-complete .night-row-two{opacity:1}
+.night-sentence-result{height:27px;margin:4px 0 5px;color:#445d72;font:600 clamp(13px,1.95vh,16px)/1.5 'Microsoft YaHei',sans-serif;text-align:center;opacity:0;transform:translateY(5px);transition:opacity .55s ease,transform .55s ease}
+.night-bedroom-page.first-complete .night-result-one,.night-bedroom-page.second-complete .night-result-two{opacity:1;transform:translateY(0)}
+.night-after-sentence{min-height:23px;margin:3px 0 0;color:#65758a;font:400 clamp(12px,1.7vh,14px)/1.5 'Microsoft YaHei',sans-serif;text-align:center;opacity:0;transition:opacity .7s ease}
+.night-bedroom-page.after-sentence .night-after-sentence{opacity:1}
+.night-word-tray{position:absolute;left:4%;right:4%;bottom:17px;z-index:9;padding:8px 8px 10px;border:1px solid rgba(186,198,211,.8);border-radius:19px;background:rgba(244,247,249,.86);box-shadow:0 6px 20px rgba(30,42,60,.15);opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .65s ease,transform .65s ease,visibility 0s .65s}
+.night-bedroom-page.third-act .night-word-tray{opacity:1;visibility:visible;transform:translateY(0);transition-delay:.4s,.4s,0s}
+.night-tray-hint{margin:0 0 7px;color:#65758a;font:400 12px/1.2 'Microsoft YaHei',sans-serif;text-align:center}
+.night-tray-cards{display:flex;justify-content:center;align-content:center;flex-wrap:wrap;gap:7px;min-height:78px}
+.night-tray-card{min-width:42px;min-height:34px;padding:5px 9px;border:1px solid #9fb1c0;border-radius:11px;background:#fffaf0;color:#405870;font:500 clamp(13px,1.9vh,15px)/1.2 'Microsoft YaHei',sans-serif;white-space:nowrap;box-shadow:0 3px 8px rgba(33,46,62,.12);cursor:pointer;touch-action:none;user-select:none;position:relative;z-index:1}
+.night-tray-card.dragging{z-index:20;box-shadow:0 7px 18px rgba(33,46,62,.22);cursor:grabbing}
+.night-tray-card:focus-visible{outline:3px solid #e4c88e;outline-offset:2px}
+.night-tray-card.used{visibility:hidden;pointer-events:none}
+.night-bedroom-page.second-complete .night-word-tray{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .8s ease,visibility 0s .8s}
+.night-bedroom-page.fourth-ready .night-word-tray{opacity:0;visibility:hidden}
+.night-bedroom-page.fourth-ready .night-memory{opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s .5s}
+.night-bedroom-page.fourth-ready .night-sentence-builder{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .5s ease,visibility 0s .5s}
+.night-bedroom-page.second-complete .night-bedroom-art{filter:none;transition:filter 1.2s ease}
+.night-bedroom-page.second-complete .night-memory-dim{opacity:0;transition:opacity 1.2s ease}
+.night-question{z-index:20}
+.night-bedroom-page.question-ready .night-question{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .45s ease,visibility 0s}
+.night-bedroom-page.question-ready .night-option{animation:pg-peer-option-enter .35s ease-out forwards;pointer-events:auto}
+.night-bedroom-page.question-ready .night-option:nth-of-type(1){animation-delay:.18s}
+.night-bedroom-page.question-ready .night-option:nth-of-type(2){animation-delay:.42s}
+.night-bedroom-page.question-ready .night-option:nth-of-type(3){animation-delay:.66s}
+.night-bedroom-page.question-solved .night-option{animation:none!important;opacity:1;transform:translateY(0)}
+.night-bedroom-page.question-solved .night-option:not(.correct){opacity:.45}
+.night-question .pg-peer-quiz-card{background:rgba(255,253,245,.95)}
+.night-question .pg-peer-quiz-title{font-size:clamp(18px,4.5vw,22px)}
+.night-bedroom-page.ending-start .night-question{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .38s ease,visibility 0s .38s}
+.night-ending-art{z-index:21;opacity:0;transform:scale(1.012);transition:opacity .9s ease,transform .9s cubic-bezier(.22,.61,.36,1)!important}
+.night-bedroom-page.ending-picture .night-ending-art{opacity:1;transform:scale(1)}
+.night-ending-lamp-dim{position:absolute;inset:0;z-index:22;background:#111b34;opacity:0;pointer-events:none;transition:opacity 2s ease-in-out}
+.night-bedroom-page.ending-lamp-low .night-ending-lamp-dim{opacity:.42}
+.night-ending-ui{position:absolute;left:4%;bottom:20px;z-index:23;width:92%;pointer-events:none}
+.night-ending-thought{margin:0;padding:14px 16px;border:1px dashed #cfbd98;border-radius:22px;background:rgba(255,250,239,.92);color:#536174;font:400 clamp(16px,2.3vh,21px)/1.55 'Microsoft YaHei',sans-serif;text-align:left;box-shadow:0 5px 18px rgba(35,37,52,.15);opacity:0;transform:translateY(12px);transition:opacity .55s ease,transform .55s ease}
+.night-bedroom-page.ending-thought-one .night-ending-thought{opacity:1;transform:translateY(0)}
+.night-ending-line{display:block;overflow:hidden;max-height:0;opacity:0;transform:translateY(7px);transition:max-height .55s ease,opacity .55s ease,transform .55s ease}
+.night-bedroom-page.ending-thought-one .night-ending-line-one,.night-bedroom-page.ending-thought-two .night-ending-line-two{max-height:4em;opacity:1;transform:translateY(0)}
+.night-ending-fade{position:absolute;inset:0;z-index:24;background:#111b34;opacity:0;pointer-events:none;transition:opacity 1.45s ease}
+.night-bedroom-page.ending-fadeout .night-ending-fade{opacity:.64}
+.night-epilogue-copy{position:absolute;z-index:23;left:7%;right:7%;top:38%;display:grid;gap:18px;text-align:center;color:#fff9e9;text-shadow:0 2px 12px #17213c;font:500 clamp(19px,5.3vw,25px)/1.6 'Microsoft YaHei',sans-serif;pointer-events:none}
+.night-epilogue-copy span{opacity:0;transform:translateY(12px);transition:opacity .65s ease,transform .65s ease}
+.night-bedroom-page.ending-epilogue-one .night-epilogue-copy span:first-child,.night-bedroom-page.ending-epilogue-two .night-epilogue-copy span:last-child{opacity:1;transform:translateY(0)}
+.night-bedroom-page.ending-epilogue-one .night-ending-thought{opacity:0;transform:translateY(8px)}
+.stage:has(.night-bedroom-page.ending-fadeout) .ambient-toggle{opacity:0;pointer-events:none;transition:opacity 1.35s ease}
+@media(prefers-reduced-motion:reduce){.night-bedroom-page{transition-duration:.2s!important}.night-boy-breath,.night-lamp-glow{animation:none!important}.night-bedroom-thought,.night-thought-two,.night-boy-lift{transition-duration:.2s!important}}
+@media(prefers-reduced-motion:reduce){.night-memory,.night-memory.floating,.night-word-slot.visible .night-word-card,.night-bedroom-page.words-clustered .night-word-slot.visible .night-word-card,.night-bedroom-page.second-act .night-memory-foreground{animation:none!important}.night-memory.visible{opacity:.73;transform:none}.night-word-slot.visible .night-word-card{opacity:1;transform:none;transition:opacity .2s ease}.night-bedroom-page.second-act .night-bedroom-art{filter:brightness(.72)}.night-bedroom-page.words-clustered .night-word-slot.visible{transform:translate3d(var(--near-x),var(--near-y),0)}}

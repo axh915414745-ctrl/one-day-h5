@@ -1,0 +1,9 @@
+/* Top-level scenes are exchanged before the incoming scene fades in. */
+.stage .world > .page[inert] {visibility:hidden!important;transition:none!important;}
+.stage .world > .page:not([inert]) {visibility:visible;transition:none!important;animation:scene-arrive 160ms ease-out both;}
+@keyframes scene-arrive {from{opacity:0}to{opacity:1}}
+.help-card-source-quiz {visibility:hidden!important;pointer-events:none!important;}
+.help-card-overlay:not([hidden]) {animation:card-overlay-in 160ms ease-out both;}
+@media(prefers-reduced-motion:reduce) {
+ .stage .world > .page:not([inert]),.help-card-overlay:not([hidden]){animation-duration:0ms!important;}
+}

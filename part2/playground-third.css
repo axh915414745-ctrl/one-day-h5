@@ -1,0 +1,95 @@
+/* 第三幕：思绪堆积、短暂停顿与双手调节。 */
+.pg-third-page{isolation:isolate}
+.pg-scene-depth{position:absolute;left:-3%;top:-3%;width:106%;height:106%;z-index:1;transform:scale(1.08);transform-origin:50% 50%;will-change:transform}
+.pg-scene-depth .pg-scene-shake{position:absolute;inset:0;width:100%;height:100%;will-change:transform}
+.pg-scene-depth .pg-third-art{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.pg-pressure-overlay{position:absolute;inset:0;z-index:20;pointer-events:none;opacity:var(--overlay-level,0);background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,.08) 0%,rgba(0,0,0,.22) 30%,rgba(0,0,0,.48) 62%,rgba(0,0,0,.72) 100%);transition:opacity .3s ease;animation:none!important}
+.pg-pressure-overlay::before{display:none}
+.pg-third-dialogue{z-index:28;visibility:hidden;opacity:0}
+.pg-third-page.opening .pg-third-dialogue{visibility:visible}
+.pg-third-page.opening .pg-third-dialogue-one{animation:pg-third-reveal .65s .6s both!important}
+.pg-third-page.opening .pg-third-dialogue-two{animation:pg-third-reveal .65s 1.8s both!important}
+.pg-third-page.opening .pg-third-dialogue-two span{animation:pg-third-char .22s calc(2.5s + var(--char-step)*.34s) both!important}
+.pg-third-page.pressure-active .pg-third-dialogue{animation:none!important;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
+.pg-third-page .pg-third-thought{animation:none!important;opacity:0}
+.pg-third-page.heart-visible .pg-third-thought{animation:pg-third-reveal .65s both!important}
+.pg-mind-fragments{position:absolute;inset:0;z-index:30;pointer-events:none}
+.pg-mind-fragment{position:absolute;display:block;width:max-content;max-width:57%;padding:8px 12px;border:1px solid rgba(92,99,108,.32);border-radius:18px;background:rgba(250,248,238,.94);box-shadow:0 8px 24px rgba(0,0,0,.20);color:#454b52;font-size:clamp(14px,3.8vw,19px);font-weight:500;line-height:1.4;text-align:center;white-space:normal;opacity:0;visibility:hidden;transform:rotate(var(--end-rotate,0deg));filter:none;will-change:transform,opacity}
+.pg-mind-fragment.shown{opacity:1;visibility:visible}
+.pg-mind-fragment.gone{opacity:0;visibility:hidden}
+.pg-mind-fragment::after{content:"";position:absolute;inset:-9px;border:1px dashed rgba(126,153,172,.65);border-radius:24px;opacity:0;pointer-events:none}
+.pg-mind-fragment.burst::after{animation:pg-fragment-ring .18s ease-out both}
+@keyframes pg-fragment-ring{from{opacity:.7;transform:scale(.86)}to{opacity:0;transform:scale(1.22)}}
+.pg-third-page.holding .pg-mind-fragment.shown{animation:pg-fragment-tremble 420ms ease-in-out infinite alternate}
+.pg-third-page.holding .pg-mind-fragment:nth-child(2n){animation-delay:-170ms;animation-duration:530ms}
+.pg-third-page.holding .pg-mind-fragment:nth-child(3n){animation-delay:-90ms;animation-duration:470ms}
+@keyframes pg-fragment-tremble{from{translate:-1px .5px}to{translate:1px -.5px}}
+.pg-fragment-1{left:4%;top:8%;--end-rotate:-3deg;--start-rotate:-6deg;--burst-x:-35px;--burst-y:-28px}
+.pg-fragment-2{right:3%;top:15%;--end-rotate:3deg;--start-rotate:6deg;--burst-x:31px;--burst-y:-28px;border-radius:24px}
+.pg-fragment-3{left:2%;top:43%;max-width:49%;--end-rotate:-5deg;--start-rotate:-2deg;--burst-x:-40px;--burst-y:3px}
+.pg-fragment-4{right:2%;top:48%;max-width:50%;--end-rotate:4deg;--start-rotate:1deg;--burst-x:36px;--burst-y:4px;border-radius:26px}
+.pg-fragment-5{left:31%;top:25%;max-width:43%;--end-rotate:-1deg;--start-rotate:4deg;--burst-x:0px;--burst-y:-34px;border-radius:28px}
+.pg-fragment-6{left:2%;top:61%;max-width:51%;--end-rotate:3deg;--start-rotate:-3deg;--burst-x:-28px;--burst-y:26px}
+.pg-fragment-7{right:2%;top:64%;max-width:43%;--end-rotate:-4deg;--start-rotate:3deg;--burst-x:29px;--burst-y:24px;border-radius:28px}
+.pg-fragment-8{left:21%;top:53%;max-width:58%;font-size:clamp(16px,4.3vw,21px);--end-rotate:2deg;--start-rotate:-5deg;--burst-x:0px;--burst-y:25px}
+.pg-third-thought{left:4%;right:auto;bottom:20px;width:92%;z-index:80;box-sizing:border-box;margin:0;padding:12px 15px;border:1px dashed #cfbd98;border-radius:22px;background:rgba(255,250,239,.93);color:#6d5e49;font-size:clamp(16px,2.3vh,21px);line-height:1.5;text-shadow:none;box-shadow:0 5px 18px rgba(52,39,22,.16);opacity:0;pointer-events:none}
+.stage[data-current="8"] .pg-third-thought{animation:pg-third-reveal .65s .4s both}
+.pg-third-page.hands-active .pg-third-thought{opacity:1!important;animation:pg-third-reveal .65s .4s both!important}
+.pg-third-page.hands-active.heart-visible .pg-third-thought{opacity:1!important;animation:none!important}
+.pg-third-hands{inset:58% 0 auto;z-index:50;width:100%;height:22%;overflow:visible;clip-path:none;visibility:hidden;opacity:0;pointer-events:none;animation:none!important}
+.pg-third-hands img{position:absolute;left:0;top:-263.636%;width:100%;height:454.545%;object-fit:fill;transform:translate3d(0,-40px,0) scale(.54);transform-origin:center bottom;mask-image:linear-gradient(to bottom,#000 0 71%,transparent 79%)}
+.pg-third-page.regulating .pg-third-hands img{translate:var(--hand-x,0px) 0}
+.pg-third-hands::after{left:23%;right:23%;top:68%;height:18%;z-index:-1}
+.pg-third-page.hands-active .pg-third-hands{visibility:visible;pointer-events:auto;animation:pg-new-hands-rise .65s ease-out both!important}
+.pg-third-page.hands-active .pg-third-hands::after{animation:pg-hands-breathe 1.8s .65s ease-in-out 1 both}
+@keyframes pg-new-hands-rise{from{opacity:0;transform:translate3d(0,45px,0) scale(.96)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+.pg-hands-hint{left:50%;right:auto;bottom:39%;z-index:70;max-width:92%;margin:0;padding:8px 15px;border:1px solid #e9d6a4;border-radius:18px;background:rgba(255,250,236,.94);color:#6c5b43;font-size:clamp(14px,3.7vw,18px);font-weight:600;white-space:nowrap;text-align:center;text-shadow:none;opacity:0;visibility:hidden;pointer-events:none;transform:translate3d(-50%,0,0);box-shadow:0 0 0 4px rgba(245,213,142,.2)}
+.pg-third-page.hands-active .pg-hands-hint{animation:none!important}
+.pg-third-page.hint-visible .pg-hands-hint{opacity:1;visibility:visible;animation:pg-hint-glow 1.9s ease-in-out infinite!important}
+@keyframes pg-hint-glow{0%,100%{box-shadow:0 0 0 3px rgba(245,213,142,.16)}50%{box-shadow:0 0 0 9px rgba(245,213,142,.36)}}
+.pg-third-page.regulating .pg-hands-hint{opacity:0!important;visibility:hidden!important;animation:none!important}
+.pg-regulation-zone{left:10%;right:10%;bottom:27%;height:17%;z-index:60}
+.pg-regulation-arc{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.pg-regulation-arc path{fill:none;stroke:rgba(255,237,182,.95);stroke-width:3;stroke-dasharray:7 6;filter:drop-shadow(0 2px 6px #5b452e88)}
+.pg-regulation-light{left:5%;top:65%;width:21px;height:21px;animation:pg-third-guide 2.8s ease-in-out infinite}
+@keyframes pg-third-guide{0%,100%{left:5%;top:65%;transform:translate3d(0,0,0)}50%{left:95%;top:12%;transform:translate3d(-100%,0,0)}}
+.pg-regulation-tip{top:-20px}
+.pg-third-page.regulating .pg-regulation-zone{opacity:1;visibility:visible;pointer-events:auto}
+.pg-third-page.calm .pg-third-hands img{animation:pg-natural-hands 3s ease-in-out infinite alternate}
+@keyframes pg-natural-hands{from{transform:translate3d(-2px,-40px,0) scale(.54)}to{transform:translate3d(2px,-40px,0) scale(.54)}}
+@media(prefers-reduced-motion:reduce){.pg-third-page.pressure-active .pg-pressure-overlay,.pg-third-page.holding .pg-mind-fragment.shown{animation:none!important}.pg-third-page.calm .pg-third-hands img,.pg-third-page.hint-visible .pg-hands-hint,.pg-regulation-light{animation:none!important}.pg-regulation-light{left:50%}}
+
+/* 掌心朝外的第一视角双手与最终思绪爆发。 */
+.pg-third-page{background:#f7f0df url("assets/playground-third-bg.png") center/100% 100% no-repeat}
+.pg-third-page .pg-pressure-overlay{z-index:20}
+.pg-chaos-lines{position:absolute;inset:22% 8% 25%;z-index:34;pointer-events:none;opacity:0}
+.pg-chaos-lines::before,.pg-chaos-lines::after{content:"";position:absolute;left:50%;top:48%;width:240px;height:240px;transform:translate3d(-50%,-50%,0) scale(.6);opacity:0}
+.pg-chaos-lines::before{background:repeating-conic-gradient(from 4deg,rgba(113,139,155,.3) 0deg 1.3deg,transparent 1.3deg 24deg,rgba(155,126,64,.25) 24deg 25deg,transparent 25deg 46deg);mask-image:radial-gradient(circle,transparent 0 33%,#000 34% 49%,transparent 51%)}
+.pg-chaos-lines::after{width:190px;height:190px;border:2px dashed rgba(121,142,155,.28);border-radius:50%;box-shadow:0 0 0 24px rgba(160,135,76,.07)}
+.pg-third-page.chaos-tremble .pg-chaos-lines,.pg-third-page.chaos-scatter .pg-chaos-lines{opacity:1}
+.pg-third-page.chaos-tremble .pg-chaos-lines::before{animation:pg-pencil-rays .35s ease-out both}
+.pg-third-page.chaos-tremble .pg-chaos-lines::after,.pg-third-page.chaos-scatter .pg-chaos-lines::after{animation:pg-pencil-ring .4s ease-out both}
+@keyframes pg-pencil-rays{0%{opacity:0;transform:translate3d(-50%,-50%,0) scale(.6)}45%{opacity:.8}100%{opacity:0;transform:translate3d(-50%,-50%,0) scale(1.12)}}
+@keyframes pg-pencil-ring{0%{opacity:.5;transform:translate3d(-50%,-50%,0) scale(.55)}100%{opacity:0;transform:translate3d(-50%,-50%,0) scale(1.35)}}
+.pg-third-page.chaos-scatter .pg-mind-fragment::before{content:"";position:absolute;right:100%;top:48%;width:42px;height:3px;background:linear-gradient(90deg,transparent,rgba(120,137,150,.3));opacity:.3;pointer-events:none}
+.pg-third-page.chaos-scatter .pg-fragment-8::after{animation:pg-pencil-ring .4s ease-out both}
+.pg-third-page.chaos-impact .pg-pressure-overlay::before{display:block;content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,transparent 0%,rgba(0,0,0,.03) 32%,rgba(0,0,0,.10) 100%);animation:pg-impact-dark .36s ease-out both}
+@keyframes pg-impact-dark{0%,100%{opacity:0}24%,68%{opacity:1}}
+.pg-third-page .pg-mind-fragments{z-index:40}
+.pg-third-page .pg-mind-fragment{font-family:"LXGW WenKai","KaiTi",serif;font-weight:600;letter-spacing:.02em;font-size:clamp(18px,5.65vw,25px);color:#39434f;line-height:1.25;background:rgba(250,248,238,.98);transition:background .2s ease}
+.pg-third-page.chaos-gather .pg-mind-fragment,.pg-third-page.chaos-tremble .pg-mind-fragment{background:rgba(250,248,238,.86)}
+.pg-third-page .pg-fragment-4,.pg-third-page .pg-fragment-6,.pg-third-page .pg-fragment-7{font-size:clamp(20px,6.7vw,29px)}
+.pg-third-page .pg-fragment-8{font-size:clamp(24px,7.75vw,32px);color:#252e39}
+.pg-third-page .pg-third-hands{position:absolute;inset:auto auto -11% 50%;width:104%;height:100%;z-index:50;overflow:visible;clip-path:inset(35% 0 0);transform:translate3d(-50%,0,0);transform-origin:50% 100%}
+.pg-third-page .pg-third-hands img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill;transform:none!important;mask-image:none!important}
+.pg-third-page .pg-third-hands::after{left:10%;right:10%;top:58%;height:24%}
+.pg-third-page.hands-active .pg-third-hands{animation:pg-full-hands-rise .65s ease-out both!important}
+@keyframes pg-full-hands-rise{from{opacity:0;transform:translate3d(-50%,80px,0) scale(.92)}to{opacity:1;transform:translate3d(-50%,0,0) scale(1)}}
+.pg-third-page .pg-third-thought{z-index:60}
+.pg-third-thought-second{display:block;max-height:0;overflow:hidden;opacity:0;transform:translate3d(0,8px,0);transition:max-height .6s ease,opacity .6s ease,transform .6s ease}
+.pg-third-thought-second.revealed{max-height:5em;opacity:1;transform:translate3d(0,0,0)}
+.pg-third-page .pg-hands-hint{bottom:32%;z-index:70}
+.pg-third-page .pg-regulation-zone{z-index:70}
+.pg-third-page.calm .pg-third-hands img{animation:pg-full-hands-sway 3s ease-in-out infinite alternate}
+@keyframes pg-full-hands-sway{from{translate:-2px 0}to{translate:2px 0}}
+@media(prefers-reduced-motion:reduce){.pg-third-page.chaos-tremble .pg-chaos-lines,.pg-third-page.chaos-scatter .pg-chaos-lines{opacity:0}.pg-third-page.calm .pg-third-hands img{animation:none!important}.pg-third-thought-second{transform:none;transition-duration:.35s}}

@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>不是一个人的世界 · 一个孤独症儿童的一天</title>
+<link href="local-font.css" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  font-family: "ZCOOL KuaiLe", "Comic Sans MS", cursive;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.8s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+.slide-text {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 60px;
+  color: #fff;
+  font-size: 18px;
+  line-height: 1.8;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+  z-index: 10;
+}
+.slide-text .dialogue {
+  margin-bottom: 10px;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.6s forwards;
+}
+.slide-text .dialogue:nth-child(2) { animation-delay: 0.3s; }
+.slide-text .dialogue:nth-child(3) { animation-delay: 0.6s; }
+.slide-text .dialogue:nth-child(4) { animation-delay: 0.9s; }
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.slide-text .hint {
+  font-size: 14px;
+  opacity: 0;
+  margin-top: 14px;
+  animation: fadeUp 0.6s 1.2s forwards;
+}
+.time-tag {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  padding: 6px 14px;
+  background: rgba(232, 176, 74, 0.9);
+  color: #fff;
+  border-radius: 16px;
+  font-size: 13px;
+  z-index: 20;
+}
+.progress-bar {
+  position: fixed;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 60%;
+  background: rgba(232, 176, 74, 0.2);
+  border-radius: 2px;
+  z-index: 100;
+}
+.progress-dot {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 12px;
+  background: #E8B04A;
+  border-radius: 50%;
+  transition: top 0.3s ease;
+  box-shadow: 0 0 8px rgba(232, 176, 74, 0.6);
+}
+.cover-title {
+  position: absolute;
+  top: 10%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: #5a4a3a;
+  z-index: 10;
+}
+.cover-title h1 {
+  font-size: 42px;
+  font-weight: normal;
+  margin-bottom: 8px;
+  letter-spacing: 6px;
+}
+.cover-title p {
+  font-size: 18px;
+  opacity: 0.8;
+}
+.swipe-hint {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #5a4a3a;
+  font-size: 15px;
+  text-align: center;
+  z-index: 10;
+  animation: bounce 2s infinite;
+}
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-10px); }
+}
+.info-card-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.9);
+  color: #666;
+  border: none;
+  font-size: 16px;
+  z-index: 20;
+  cursor: pointer;
+  font-family: serif;
+}
+.info-card {
+  position: absolute;
+  top: 70px;
+  right: 20px;
+  left: 20px;
+  background: rgba(255,255,255,0.95);
+  color: #333;
+  padding: 20px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  z-index: 30;
+  display: none;
+  font-family: "Noto Sans SC", sans-serif;
+}
+.info-card.show {
+  display: block;
+}
+/* 闹钟热区 */
+.alarm-hotspot {
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  right: 12%;
+  bottom: 32%;
+  border-radius: 50%;
+  z-index: 15;
+  cursor: pointer;
+  animation: shake 0.5s infinite;
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  25% { transform: translateX(-2px) rotate(-3deg); }
+  75% { transform: translateX(2px) rotate(3deg); }
+}
+.alarm-tip {
+  position: absolute;
+  right: 10%;
+  bottom: 48%;
+  background: rgba(255,255,255,0.9);
+  color: #333;
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  z-index: 15;
+  animation: bounce 1s infinite;
+}
+/* 出门页：鞋子 */
+.walk-shoes {
+  position: absolute;
+  bottom: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 40px;
+  z-index: 15;
+  transition: all 1s ease;
+}
+/* 课堂声音气泡 */
+.sound-bubble {
+  position: absolute;
+  padding: 8px 16px;
+  background: rgba(255,255,255,0.8);
+  border-radius: 20px;
+  font-size: 15px;
+  color: #333;
+  z-index: 15;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.sound-bubble.pop {
+  transform: scale(0);
+  opacity: 0;
+}
+/* 滑块 */
+.slider-container {
+  position: absolute;
+  right: 30px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 60px;
+  height: 200px;
+  z-index: 15;
+}
+.slider-track {
+  width: 4px;
+  height: 100%;
+  background: rgba(255,255,255,0.3);
+  margin: 0 auto;
+  border-radius: 2px;
+  position: relative;
+}
+.slider-thumb {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #E8B04A;
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(232, 176, 74, 0.6);
+}
+/* 食物 */
+.food-item {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  z-index: 15;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+/* 角落可点击元素 */
+.corner-item {
+  position: absolute;
+  z-index: 15;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+.interaction-btn {
+  position: absolute;
+  bottom: 120px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 32px;
+  background: rgba(232, 176, 74, 0.9);
+  color: #fff;
+  border: none;
+  border-radius: 24px;
+  font-size: 16px;
+  z-index: 20;
+  cursor: pointer;
+}
+/* 透明热区 */
+.hotspot {
+  position: absolute;
+  border-radius: 8px;
+  z-index: 15;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.hotspot:hover {
+  background: rgba(255,255,255,0.1);
+}
+/* 声音开关 */
+.sound-toggle {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 16px;
+  background: rgba(255,255,255,0.9);
+  color: #666;
+  border: none;
+  border-radius: 16px;
+  font-size: 12px;
+  z-index: 100;
+  cursor: pointer;
+}
+
+/* 可往返的第二视角 */
+.container { max-width: 520px; margin: 0 auto; overflow: hidden; }
+.slide { overflow: hidden; }
+.slide.has-perspective .slide-text { bottom: max(86px, calc(env(safe-area-inset-bottom) + 76px)); font-size: clamp(15px, 2.1vh, 18px); line-height: 1.6; }
+.slide.has-perspective .interaction-btn { position: static; transform: none; display: block; margin: 10px auto; padding: 9px 24px; }
+.perspective-toggle { position: absolute; left: 8%; right: 8%; bottom: max(20px, env(safe-area-inset-bottom)); min-height: 48px; padding: 11px 16px; border: 1px solid #efbf65; border-radius: 28px; background: #e7ad40; color: #302619; font: inherit; font-size: 16px; cursor: pointer; z-index: 45; box-shadow: 0 3px 14px #0002; }
+.perspective-toggle:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+.reverse-scene { position: absolute; inset: 0; z-index: 35; background-size: cover; background-position: center; opacity: 0; visibility: hidden; transition: opacity .45s ease, visibility .45s; }
+.reverse-scene::after { content: ''; position: absolute; inset: 48% 0 0; background: linear-gradient(transparent, #172022d9); pointer-events: none; }
+.reverse-copy { position: absolute; left: 24px; right: 26px; bottom: max(92px, calc(env(safe-area-inset-bottom) + 82px)); z-index: 1; color: white; line-height: 1.7; font-size: clamp(16px, 2.3vh, 19px); text-shadow: 0 2px 6px #0009; }
+.reverse-copy p + p { margin-top: 8px; }
+.perspective-label { position: absolute; top: 64px; left: 20px; padding: 7px 16px; background: #fff0cd; color: #694d29; border-radius: 20px; z-index: 1; font-size: 14px; }
+.slide.is-reversed .reverse-scene { opacity: 1; visibility: visible; }
+.slide.is-reversed > .slide-text, .slide.is-reversed > .alarm-tip, .slide.is-reversed > .alarm-hotspot, .slide.is-reversed > .sound-bubble, .slide.is-reversed > .slider-container { visibility: hidden; pointer-events: none; }
+.slide.is-reversed .perspective-toggle { background: #25302dd9; color: #f5cd83; border-width: 2px; }
+.slide.is-reversed > .time-tag { z-index: 40; }
+.slide.has-perspective > .slide-text::before { content: ''; position: absolute; inset: -28px -20px -16px; background: linear-gradient(transparent, #182127b3); z-index: -1; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .dialogue, .hint { opacity: 1 !important; transform: none !important; } }
+
+
+.wardrobe-open { position: absolute; inset: 0; background: url('assets/wardrobe-open.webp') center / cover no-repeat; opacity: 0; transition: opacity .55s ease; }
+.wardrobe-slide.wardrobe-is-open .wardrobe-open { opacity: 1; }
+.wardrobe-shade { position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, rgba(36,29,21,.78)); pointer-events: none; }
+.wardrobe-slide .wardrobe-copy { bottom: max(92px, calc(env(safe-area-inset-bottom) + 82px)); font-size: clamp(16px, 2.3vh, 19px); line-height: 1.65; }
+.wardrobe-slide .wardrobe-copy .dialogue { margin-bottom: 8px; }
+.wardrobe-slide .wardrobe-toggle { color: #302619; }
+.wardrobe-slide.wardrobe-is-open .wardrobe-toggle { background: #3d3227d9; color: #f5cd83; border-width: 2px; }
+
+
+/* 三张反转卡：原来的插画与纸质阅读层 */
+#reflectionDialog { position: fixed; inset: 0; margin: auto; width: min(440px, calc(100vw - 28px)); max-width: none; height: auto; max-height: 92vh; max-height: 92svh; padding: 0; border: 1px solid #e8d7b8; border-radius: 20px; background: #fff9ee; color: #473b2c; box-shadow: 0 20px 80px #0006; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; overflow: hidden; }
+#reflectionDialog[open] { display: flex; flex-direction: column; animation: cardArrive .3s ease-out; }
+#reflectionDialog::backdrop { background: #17201ebd; backdrop-filter: blur(5px); }
+.reflection-scroll { overflow-y: auto; overscroll-behavior: contain; min-height: 0; scrollbar-width: thin; }
+.reflection-art { position: relative; height: clamp(110px, 25vh, 190px); flex-shrink: 0; background: #ebdfca; }
+.reflection-art img { width: 100%; height: 100%; display: block; object-fit: cover; }
+#reflectionClose { position: absolute; right: 12px; top: 12px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #dfd1bb; background: #fffbf0ed; color: #57452e; font: 28px/1 sans-serif; cursor: pointer; }
+.reflection-paper { padding: 21px 26px 16px; background: radial-gradient(ellipse at top left, #fffdf6, transparent 65%), #fff9ee; }
+.reflection-eyebrow { font-size: 11px; letter-spacing: 2px; color: #88704a; }
+.reflection-paper h2 { font-family: 'ZCOOL KuaiLe', 'PingFang SC', sans-serif; font-size: 25px; font-weight: 500; margin: 8px 0 19px; color: #403a2e; }
+.reflection-section + .reflection-section { margin-top: 15px; }
+.reflection-section h3 { font-size: 12px; font-weight: 600; color: #8c6b3f; margin-bottom: 5px; letter-spacing: 1px; }
+.reflection-section p { font-size: 15px; line-height: 1.75; }
+.reflection-support { border-top: 1px solid #e7d8bc; padding-top: 14px; }
+.reflection-support blockquote { margin-top: 10px; padding-left: 12px; border-left: 2px solid #d6a34c; font-size: 15px; line-height: 1.75; color: #73572e; }
+.reflection-note { margin-top: 15px; color: #8a7b66; font-size: 11px; line-height: 1.6; }
+.reflection-footer { padding: 12px 24px max(14px, env(safe-area-inset-bottom)); border-top: 1px solid #ebdfca; background: #fff9ee; flex-shrink: 0; }
+#reflectionReturn { width: 100%; min-height: 46px; border: 1px solid #ca9a42; border-radius: 25px; background: #e8b04a; color: #46351d; font: inherit; font-size: 15px; cursor: pointer; }
+#reflectionDialog button:focus-visible { outline: 3px solid #86612d; outline-offset: -4px; }
+@keyframes cardArrive { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-height: 680px) { .reflection-art { height: 115px; } .reflection-paper { padding: 16px 22px; } .reflection-paper h2 { margin-bottom: 14px; } }
+
+
+/* 起床样章：在完整插画里逐步观察、回应 */
+.wake-world { z-index: 35; }
+.wake-world .wake-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.wake-world::after { background: linear-gradient(transparent 38%, #25302bd9); inset: 0; }
+.wake-caption { position: absolute; z-index: 2; left: 24px; right: 24px; bottom: max(138px, calc(env(safe-area-inset-bottom) + 124px)); color: #fff8e8; text-shadow: 0 2px 5px #0008; }
+.wake-caption .wake-speaker { font-size: 12px; letter-spacing: 2px; color: #ffe1a2; margin-bottom: 9px; }
+#wakeThought { font-size: clamp(17px, 2.6vh, 21px); line-height: 1.65; }
+#wakeGuide { font-size: 13px; color: #fff2d4; line-height: 1.6; margin-top: 11px; }
+.wake-spot { position: absolute; z-index: 3; width: 48px; height: 48px; transform: translate(-50%,-50%); border: 1px solid #fff4cf; border-radius: 50%; background: #e8b04a4d; box-shadow: 0 0 0 7px #f3c77725; cursor: pointer; }
+.wake-spot::before { content: ''; position: absolute; inset: 15px; border-radius: 50%; background: #fff2bf; }
+.wake-spot:not(.is-seen)::after { content: ''; position: absolute; inset: -7px; border: 1px solid #ffe0a2; border-radius: 50%; animation: wakeBreathe 2.5s ease-in-out infinite; }
+.wake-spot.is-seen { background: #584b3d70; box-shadow: none; }
+.wake-spot:focus-visible { outline: 3px solid white; outline-offset: 5px; }
+.wake-spot span { position: absolute; top: 57px; left: 50%; transform: translateX(-50%); width: max-content; max-width: 140px; padding: 5px 10px; border-radius: 12px; background: #fff8e9f2; color: #5e492b; font: 12px/1.4 'PingFang SC',sans-serif; }
+.wake-quiet { position: absolute; z-index: 2; left: 50%; top: 16%; transform: translateX(-50%); color: #655337; font-size: 13px; padding: 7px 15px; border-radius: 20px; background: #fff8e4e6; }
+.wake-action { position: absolute; z-index: 3; left: 8%; right: 8%; bottom: max(79px, calc(env(safe-area-inset-bottom) + 75px)); min-height: 43px; border: 1px solid #e6bb69; border-radius: 24px; background: #fff5dbeF; color: #5a4427; font: inherit; font-size: 15px; padding: 9px; cursor: pointer; }
+.wake-action[hidden], .wake-spot[hidden], .wake-quiet[hidden] { display: none; }
+.wake-restart { position: absolute; z-index: 3; right: 18px; top: 74px; border: 0; border-bottom: 1px solid #8f7955; background: #fff8e4d9; color: #6d5838; font: 12px/1.8 'PingFang SC',sans-serif; padding: 2px 7px; cursor: pointer; }
+@keyframes wakeBreathe { 0%,100% { opacity:.45; transform:scale(.92); } 50% { opacity:1; transform:scale(1.08); } }
+@media(max-height:650px) { .wake-caption { bottom: 126px; } #wakeThought { font-size:16px; } #wakeGuide { font-size:12px; margin-top:6px; } }
+
+
+/* 课堂：整理环境与信息；课间：邀请、等待、尊重选择 */
+.explore-world .wake-caption { pointer-events: none; }
+.explore-world .wake-spot span { top: auto; bottom: 57px; }
+.explore-world .wake-spot[data-side="below"] span { bottom: auto; top: 57px; }
+.class-world.is-book-stage .wake-caption { bottom: auto; top: 112px; }
+.class-world.is-book-stage::after { background: linear-gradient(#25302bb3,transparent 58%,#25302b99); }
+.class-murmurs { position: absolute; inset: 0; z-index: 1; pointer-events: none; transition: opacity .65s; }
+.class-murmurs span { position: absolute; padding: 6px 11px; border: 1px solid #eee4cd; background: #fffaf0dc; color: #756b5d; font-size: 12px; border-radius: 16px; }
+.class-murmurs span:nth-child(1) { left: 18%; top: 20%; }
+.class-murmurs span:nth-child(2) { left: 48%; top: 26%; }
+.class-murmurs span:nth-child(3) { left: 65%; top: 18%; }
+.class-world.is-quieter .class-murmurs { opacity: 0; }
+.scene-line { position:absolute;z-index:2;left:24px;right:24px;top:18%;padding:12px 16px;border-left:2px solid #e4b35d;border-radius:3px;background:#fff8e6ee;color:#5f492c;font-size:17px;line-height:1.6; }
+.scene-line[hidden], .scene-response[hidden] { display:none; }
+.scene-response { position:absolute; z-index:2; left:22%; top:21%; max-width:70%;padding:10px 16px;border:1px solid #e3c88d;border-radius:18px 18px 18px 3px;background:#fff9e8f2;color:#665030;font-size:16px;line-height:1.6; }
+.peer-world .wake-quiet { top: 16%; }
+.peer-world .scene-response { top: 38%; left: 10%; max-width: 82%; }
+@media(max-height:650px) { .class-world.is-book-stage .wake-caption { top:102px; } .scene-line { top:16%; font-size:16px; } }
+
+</style>
+<link rel="stylesheet" href="wake-v3.css?v=expressions-cards-2">
+<link rel="stylesheet" href="morning.css?v=expressions-cards-2">
+<link rel="stylesheet" href="morning-refinement.css?v=expressions-cards-2">
+<link rel="stylesheet" href="morning-story.css?v=expressions-cards-2">
+<link rel="stylesheet" href="story-episodes.css?v=class-simple-1">
+<link rel="stylesheet" href="story-polish.css?v=expressions-cards-2">
+<link rel="stylesheet" href="integration.css?v=expressions-cards-2">
+<link rel="stylesheet" href="help-card-size.css?v=review-1">
+<link rel="stylesheet" href="opening.css">
+<link rel="stylesheet" href="chapters.css?v=story-index"><script src="chapters.js?v=delivery-jump"></script><link rel="stylesheet" href="final-reading.css?v=caption-clearance"><script src="story-music.js"></script></head>
+<body>
+<button class="sound-toggle" id="soundToggle">声音：关</button>
+<div class="container" id="container">
+
+  <!-- 00 封面 -->
+  <div class="slide" data-index="0" style="background-image: url('assets/slide-00-cover-new.webp')">
+    <div class="cover-title">
+      <h1>不是一个人的世界</h1>
+      <p>一个孤独症儿童的一天</p>
+    </div>
+    <p class="cover-sound-tip">建议打开声音</p>
+    <div class="swipe-hint">↑ 向上滑动</div>
+  </div>
+
+  <!-- 01 序章 -->
+  <div class="slide" data-index="1" style="background-image: url('assets/slide-01-intro.webp')">
+    <section class="opening-leaf" aria-label="开篇引文" hidden>
+      <div class="opening-copy" aria-live="polite" aria-atomic="true">
+        <div class="opening-estimate" hidden>
+          <p>我国 0 至 14 岁孤独症儿童</p>
+          <p class="opening-count">约 <strong>200</strong> 万名</p>
+          <small>据 2024 年发布的行业报告估计</small>
+        </div>
+        <p class="opening-policy" hidden>2026 年《特殊教育发展提升“十五五”行动计划》提出，<br>支持孤独症儿童<br><em>更好地融入普通学校生活。</em></p>
+      </div>
+      <button type="button" class="opening-info cover-info" aria-label="作品说明与引文出处">i</button>
+      <button type="button" class="opening-advance">轻点继续</button>
+    </section>
+    
+    <button class="info-card-btn" onclick="toggleCard('card1')">i</button>
+    <div class="info-card" id="card1">
+      孤独症谱系障碍是一种神经发育差异，每个人的表现和支持需求都不同。本作品讲述的是一个虚构孩子的个体经验，不代表所有孤独症儿童。
+      <br><br>
+      <small>本作品为虚构个体叙事，不代表所有孤独症儿童。</small>
+    </div>
+    <div class="slide-text">
+      <p class="dialogue" data-continuous>今天，我想带你看看，我的一天是什么样的。</p>
+    </div>
+  </div>
+
+  <!-- 02 起床 -->
+  <div class="slide" data-index="2" style="background-image: url('assets/slide-02-wakeup.webp')">
+    
+    <div class="alarm-tip" id="alarmTip">嗡嗡...好吵</div>
+    <div class="alarm-hotspot" id="alarmHotspot"></div>
+    <div class="slide-text">
+      <p class="dialogue">大人说，那是闹钟。</p>
+      <p class="dialogue">可是它扎我。</p>
+      <p class="hint" id="alarmHint">试试按住那个嗡嗡响的闹钟？</p>
+    </div>
+  </div>
+
+
+  <!-- 穿衣：同一衣柜的关闭与打开状态 -->
+  <div class="slide wardrobe-slide paper-thought-scene" data-index="3" style="background-image: url('assets/wardrobe-closed.webp')">
+    <div class="wardrobe-open" id="wardrobeOpen" aria-hidden="true"></div>
+    <div class="wardrobe-shade" aria-hidden="true"></div>
+    
+    <div class="slide-text wardrobe-copy" aria-live="polite" aria-atomic="true">
+      <p class="dialogue" id="wardrobeLine1">出门前，我要先选好衣服。</p>
+      <p class="dialogue" id="wardrobeLine2">穿在身上的感觉，对我很重要。</p>
+      <p class="hint" id="wardrobeHint">点一下，打开我的衣柜。</p>
+    </div>
+    <button class="perspective-toggle wardrobe-toggle" id="wardrobeToggle" type="button" aria-controls="wardrobeOpen" aria-expanded="false">打开衣柜 ↗</button>
+  </div>
+
+  <!-- 03 出门 -->
+  <div class="slide paper-thought-scene" data-index="4" style="background-image: url('assets/slide-03-outside.webp')">
+    
+    <div class="hotspot" style="top: 20%; left: 40%; width: 20%; height: 10%;" onclick="walkTo(0, this)"></div>
+    <div class="hotspot" style="top: 40%; left: 55%; width: 20%; height: 10%;" onclick="walkTo(1, this)"></div>
+    <div class="hotspot" style="top: 60%; left: 35%; width: 20%; height: 10%;" onclick="walkTo(2, this)"></div>
+    <div class="hotspot" style="top: 80%; left: 50%; width: 20%; height: 10%;" onclick="walkTo(3, this)"></div>
+    <div class="slide-text">
+      <p class="dialogue">这条路，我喜欢每天都一样。</p>
+      <p class="hint" id="walkHint">沿着脚下的路，一步步往前走</p>
+    </div>
+  </div>
+
+  <!-- 04 课堂 -->
+  <div class="slide paper-thought-scene" data-index="5" style="background-image: url('assets/slide-04-class.webp')">
+    
+    <div class="sound-bubble" style="top: 20%; left: 15%;" onclick="popBubble(this)">翻书</div>
+    <div class="sound-bubble" style="top: 30%; right: 20%;" onclick="popBubble(this)">咳嗽</div>
+    <div class="sound-bubble" style="top: 45%; left: 10%;" onclick="popBubble(this)">椅子响</div>
+    <div class="sound-bubble" style="top: 55%; right: 15%;" onclick="popBubble(this)">脚步</div>
+    <div class="sound-bubble" style="top: 25%; left: 50%;" onclick="popBubble(this)">风扇</div>
+    <div class="sound-bubble" style="top: 65%; left: 40%;" onclick="popBubble(this)">说话</div>
+    
+    <div class="slider-container">
+      <div class="slider-track">
+        <div class="slider-thumb" id="sliderThumb" style="top: 0%;" onmousedown="startDrag(event)" ontouchstart="startDrag(event)"></div>
+      </div>
+    </div>
+    
+    <div class="slide-text">
+      <p class="dialogue">老师在说话。</p>
+      <p class="dialogue">我不是不想听。我一直在听呀。就是声音太多了。</p>
+      <p class="hint" id="classHint">点点声音旁的小纸签，让环境安静一点。</p>
+    </div>
+  </div>
+
+  <!-- 05 午餐 -->
+  <div class="slide" data-index="6" style="background-image: url('assets/slide-05-lunch.webp')">
+    
+    <button class="info-card-btn" onclick="toggleCard('card2')">i</button>
+    <div class="info-card" id="card2">
+      部分孤独症儿童可能存在感觉处理差异，包括对味道、气味、质地、温度等等更敏感，但每个人都不同。
+      <br><br>
+      <small>本作品为虚构个体叙事，不代表所有孤独症儿童。</small>
+    </div>
+    <!-- 透明热区，直接点餐盘里的食物 -->
+    <div class="hotspot" style="top: 42%; left: 22%; width: 15%; height: 12%;" onclick="clickFood(true, this)"></div>
+    <div class="hotspot" style="top: 55%; left: 28%; width: 12%; height: 10%;" onclick="clickFood(true, this)"></div>
+    <div class="hotspot" style="top: 68%; left: 22%; width: 15%; height: 12%;" onclick="clickFood(true, this)"></div>
+    <div class="hotspot" style="top: 42%; right: 22%; width: 15%; height: 12%;" onclick="clickFood(false, this)"></div>
+    <div class="hotspot" style="top: 55%; right: 28%; width: 12%; height: 10%;" onclick="clickFood(false, this)"></div>
+    <div class="hotspot" style="top: 68%; right: 22%; width: 15%; height: 12%;" onclick="clickFood(false, this)"></div>
+    <div class="slide-text">
+      <p class="dialogue">今天，我只想吃白色的。</p>
+      <p class="dialogue">我不是挑食。是它们……太不一样了。</p>
+      <p class="hint" id="foodHint">点点餐盘里的白色食物试试</p>
+    </div>
+  </div>
+
+  <!-- 06 课间 -->
+  <div class="slide" data-index="7" style="background-image: url('assets/slide-06-break.webp')">
+    
+    <div class="slide-text">
+      <p class="dialogue">他们都在一起玩。我站在旁边。</p>
+      <p class="dialogue">我也想和他们玩。可是我不知道，怎么开始呀。</p>
+      <button class="interaction-btn" id="walkBtn">按住走过去</button>
+      <p class="hint" id="breakHint"></p>
+    </div>
+  </div>
+
+  <!-- 07 角落 -->
+  <div class="slide" data-index="8" style="background-image: url('assets/slide-07-corner.webp')">
+    
+    <!-- 透明热区，直接点画面里的小鸟、书页、花瓣 -->
+    <div class="hotspot" style="top: 38%; right: 28%; width: 15%; height: 15%;" onclick="playWith('bird')"></div>
+    <div class="hotspot" style="top: 55%; left: 25%; width: 30%; height: 20%;" onclick="playWith('book')"></div>
+    <div class="hotspot" style="top: 25%; left: 15%; width: 10%; height: 10%;" onclick="playWith('petal')"></div>
+    <div class="slide-text">
+      <p class="dialogue">这是我的地方。</p>
+      <p class="dialogue">这本书，我看了好多好多遍。哪一页接下来是什么，我都知道。</p>
+      <p class="dialogue">不全是难受的时候。也有，像这样舒服的时候。</p>
+      <p class="hint" id="cornerHint">点点小鸟、书页、花瓣玩玩</p>
+    </div>
+  </div>
+
+  <!-- 08 回家 -->
+  <div class="slide" data-index="9" style="background-image: url('assets/slide-08-home.webp')">
+    
+    <div class="slide-text">
+      <p class="dialogue">有时候，我会摇来摇去。这样，我就舒服一点。</p>
+      <p class="dialogue">今天的声音，慢慢变小了。</p>
+      <button class="interaction-btn" id="breathBtn">按住吸气，松开呼气</button>
+      <p class="hint" id="breathHint"></p>
+    </div>
+  </div>
+
+  <!-- 09 睡前 -->
+  <div class="slide" data-index="10" style="background-image: url('assets/slide-09-sleep.webp')">
+    
+    <div class="slide-text">
+      <p class="dialogue">妈妈说了一半，就不说了。</p>
+      <p class="dialogue">我想跟她说，今天我也有开心的时候。</p>
+      <p class="dialogue">可是她已经关灯了。</p>
+      <p class="hint">按住屏幕，听听门外的声音</p>
+    </div>
+  </div>
+
+  <!-- 10 尾声 -->
+  <div class="slide" data-index="11" style="background-image: url('assets/slide-10-end.webp')">
+    
+    <div class="slide-text">
+      <p class="dialogue">你不要，把我变成别人。</p>
+      <p class="dialogue">我也不要你可怜我。</p>
+      <p class="dialogue">你愿意，多等我一会儿吗？</p>
+    </div>
+  </div>
+
+  <!-- 11 落版 -->
+  <div class="slide" data-index="12" style="background-image: url('assets/slide-11-final.webp')">
+    
+    <button class="info-card-btn" onclick="toggleCard('card3')">i</button>
+    <div class="info-card" id="card3">
+      信息卡表述依据 WHO 及国内权威机构相关科普。本作品为虚构个体叙事，不代表所有孤独症儿童。
+    </div>
+    <div class="slide-text" style="text-align: center; bottom: 80px;">
+      <p class="dialogue">我们看到的是同一个世界。</p>
+      <p class="dialogue">只是有时候，我听见的、感觉到的，和你不太一样。</p>
+      <p class="dialogue">你可以走慢一点，等等我吗？</p>
+    </div>
+  </div>
+
+</div>
+
+<div class="progress-bar">
+  <div class="progress-dot" id="progressDot" style="top: 0%"></div>
+</div>
+
+
+<dialog id="reflectionDialog" aria-labelledby="reflectionTitle">
+ <div class="reflection-scroll" id="reflectionScroll">
+  <div class="reflection-art"><img id="reflectionImage" alt=""><button type="button" id="reflectionClose" aria-label="关闭卡片，回到故事" autofocus>×</button></div>
+  <article class="reflection-paper">
+   <p class="reflection-eyebrow" id="reflectionNumber"></p>
+   <h2 id="reflectionTitle"></h2>
+   <section class="reflection-section"><h3>我原先以为</h3><p id="reflectionAssumption"></p></section>
+   <section class="reflection-section"><h3>我忽略的线索</h3><p id="reflectionClue"></p></section>
+   <section class="reflection-section reflection-support"><h3>我可以这样回应</h3><p id="reflectionResponse"></p><blockquote id="reflectionExample"></blockquote></section>
+   <p class="reflection-note">先询问，再确认适合他的方式。</p>
+  </article>
+ </div>
+ <div class="reflection-footer"><button type="button" id="reflectionReturn">回到故事 ↶</button></div>
+</dialog>
+
+<script>
+let currentSlide = 0;
+const totalSlides = document.querySelectorAll('.slide').length;
+const slides = document.querySelectorAll('.slide');
+const progressDot = document.getElementById('progressDot');
+
+// 声音开关
+let soundOn = sessionStorage.getItem('story-sound') === 'on';
+let audioCtx = null;
+const soundToggle = document.getElementById('soundToggle');
+soundToggle.addEventListener('click', function() {
+  soundOn = !soundOn;
+  sessionStorage.setItem('story-sound',soundOn?'on':'off');
+  this.textContent = soundOn ? '🔊 声音开' : '🔇 声音已关';
+  if (soundOn && !audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioCtx && audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+  // 开声音的时候先响一下提示
+  // 声音由场景和操作本身触发，不额外播放通用提示音。
+});
+
+function playSound(freq, duration) {
+  if (!soundOn || !audioCtx) return;
+  try {
+    const oscillator = audioCtx.createOscillator();
+    const gainNode = audioCtx.createGain();
+    oscillator.connect(gainNode);
+    gainNode.connect(audioCtx.destination);
+    oscillator.frequency.value = freq;
+    oscillator.type = 'sine';
+    gainNode.gain.setValueAtTime(0.3, audioCtx.currentTime);
+    gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    oscillator.start(audioCtx.currentTime);
+    oscillator.stop(audioCtx.currentTime + duration);
+  } catch(e) {}
+}
+
+function goToSlide(n) {
+  if (n < 0 || n >= totalSlides) return;
+  stopAlarm();
+  stopWalk();
+  stopDrag();
+  currentSlide = n;
+  if (typeof wakeOpen !== 'undefined') syncWakeSound();
+  slides.forEach((slide, i) => {
+    slide.style.transform = `translateY(${(i - currentSlide) * 100}%)`;
+    slide.inert = i !== currentSlide;
+    slide.setAttribute("aria-hidden", String(i !== currentSlide));
+  });
+  progressDot.style.top = `${(currentSlide / (totalSlides - 1)) * 100}%`;
+}
+
+// 触摸滑动
+let touchStartY = 0;
+let controlGesture = false;
+document.addEventListener('touchstart', (e) => {
+  controlGesture = !!e.target.closest('button, .hotspot, .alarm-hotspot, .slider-container, .sound-bubble, .info-card');
+  touchStartY = e.touches[0].clientY;
+});
+document.addEventListener('touchend', (e) => {
+  if (controlGesture || document.getElementById('reflectionDialog').open) return;
+  const touchEndY = e.changedTouches[0].clientY;
+  const diff = touchStartY - touchEndY;
+  if (Math.abs(diff) > 50) {
+    if (diff > 0) goToSlide(currentSlide + 1, {skipPreface:true});
+    else goToSlide(currentSlide - 1);
+  }
+});
+
+// 鼠标滚轮
+document.addEventListener('wheel', (e) => {
+  if (document.getElementById('chapterMenu')?.open || document.getElementById('reflectionDialog').open) return;
+  if (e.deltaY > 30) goToSlide(currentSlide + 1, {skipPreface:true});
+  else if (e.deltaY < -30) goToSlide(currentSlide - 1);
+});
+
+// 信息卡切换
+function toggleCard(id) {
+  const card = document.getElementById(id);
+  card.classList.toggle('show');
+}
+
+// 闹钟交互
+let alarmPressTimer = null;
+let alarmProgress = 0;
+const alarmHotspot = document.getElementById('alarmHotspot');
+const alarmTip = document.getElementById('alarmTip');
+const alarmHint = document.getElementById('alarmHint');
+
+alarmHotspot.addEventListener('mousedown', startAlarm);
+alarmHotspot.addEventListener('touchstart', startAlarm);
+alarmHotspot.addEventListener('mouseup', stopAlarm);
+alarmHotspot.addEventListener('touchend', stopAlarm);
+
+function startAlarm(e) {
+  e.preventDefault();
+  playSound(800, 0.1);
+  alarmProgress = 0;
+  alarmTip.style.display = 'none';
+  alarmPressTimer = setInterval(() => {
+    alarmProgress += 10;
+    alarmHint.textContent = `太吵了... ${alarmProgress}%`;
+    if (alarmProgress >= 100) {
+      clearInterval(alarmPressTimer);
+      alarmHotspot.style.animation = 'none';
+      alarmHint.textContent = '太响了。不是闹钟变大声了。是我的耳朵，把它听得好大。';
+      playSound(400, 0.5);
+    }
+  }, 100);
+}
+function stopAlarm() {
+  clearInterval(alarmPressTimer);
+}
+
+// 出门页走路交互
+let walkStep = 0;
+const walkHint = document.getElementById('walkHint');
+const walkTexts = [
+  '「这里是家门口。」',
+  '「然后走到那棵大树下。」',
+  '「再过斑马线。」',
+  '「最后，左转就到学校了。」'
+];
+
+function walkTo(step, el) {
+  if (step !== walkStep) {
+    walkHint.textContent = '「不是这里。我们重新来。」';
+    return;
+  }
+  playSound(600, 0.2);
+  el.style.background = 'rgba(232, 176, 74, 0.3)';
+  walkHint.textContent = walkTexts[walkStep];
+  walkStep++;
+  if (walkStep >= 4) {
+    walkHint.textContent = '「我不是不听话。是变来变去，我会慌。」';
+  }
+}
+
+// 课堂声音气泡
+function popBubble(el) {
+  playSound(500, 0.1);
+  el.classList.add('pop');
+  setTimeout(() => {
+    el.style.display = 'none';
+    setTimeout(() => {
+      const newBubble = document.createElement('div');
+      newBubble.className = 'sound-bubble';
+      newBubble.style.top = (20 + Math.random() * 50) + '%';
+      newBubble.style.left = (10 + Math.random() * 70) + '%';
+      newBubble.textContent = '嗡嗡';
+      newBubble.onclick = function() { popBubble(this); };
+      el.parentElement.appendChild(newBubble);
+    }, 500);
+  }, 300);
+}
+
+// 滑块
+let isDragging = false;
+const sliderThumb = document.getElementById('sliderThumb');
+
+function startDrag(e) {
+  isDragging = true;
+  e.preventDefault();
+}
+document.addEventListener('mousemove', drag);
+document.addEventListener('touchmove', drag);
+document.addEventListener('mouseup', stopDrag);
+document.addEventListener('touchend', stopDrag);
+
+function drag(e) {
+  if (!isDragging) return;
+  const container = document.querySelector('.slider-container');
+  const rect = container.getBoundingClientRect();
+  const y = (e.clientY || e.touches[0].clientY) - rect.top;
+  const percent = Math.max(0, Math.min(100, (y / rect.height) * 100));
+  sliderThumb.style.top = percent + '%';
+  if (percent > 80) {
+    document.getElementById('classHint').textContent = '「我听不见老师了。」';
+  }
+}
+function stopDrag() {
+  isDragging = false;
+}
+
+// 食物点击
+function clickFood(isWhite, el) {
+  playSound(isWhite ? 700 : 300, 0.2);
+  if (isWhite) {
+    el.style.background = 'rgba(255,255,255,0.3)';
+    document.getElementById('foodHint').textContent = '「这个舒服。」';
+  } else {
+    el.style.background = 'rgba(255,100,100,0.3)';
+    setTimeout(() => { el.style.background = 'transparent'; }, 300);
+    document.getElementById('foodHint').textContent = '「这个颜色不对。味道也不对。」';
+  }
+}
+
+// 课间靠近
+let walkPressTimer = null;
+let walkProgress = 0;
+const walkBtn = document.getElementById('walkBtn');
+const walkHint2 = document.getElementById('breakHint');
+
+walkBtn.addEventListener('mousedown', startWalk);
+walkBtn.addEventListener('touchstart', startWalk);
+walkBtn.addEventListener('mouseup', stopWalk);
+walkBtn.addEventListener('touchend', stopWalk);
+
+function startWalk(e) {
+  e.preventDefault();
+  playSound(500, 0.2);
+  walkProgress = 0;
+  walkPressTimer = setInterval(() => {
+    walkProgress += 10;
+    if (walkProgress < 50) {
+      walkHint2.textContent = `慢慢靠近... ${walkProgress}%`;
+    } else {
+      walkHint2.textContent = '「太快了。」';
+      clearInterval(walkPressTimer);
+      walkProgress = 0;
+      setTimeout(() => {
+        walkHint2.textContent = '再放慢一点试试？';
+      }, 1000);
+    }
+  }, 100);
+}
+function stopWalk() {
+  clearInterval(walkPressTimer);
+}
+
+// 角落探索
+function playWith(type) {
+  playSound(600, 0.3);
+  if (type === 'bird') {
+    document.getElementById('cornerHint').textContent = '小鸟飞起来了，叽叽！';
+  } else if (type === 'book') {
+    document.getElementById('cornerHint').textContent = '书页哗啦一声翻过去。';
+  } else {
+    document.getElementById('cornerHint').textContent = '花瓣轻轻飘下来。';
+  }
+}
+
+// 呼吸交互
+let breathCount = 0;
+const breathBtn = document.getElementById('breathBtn');
+const breathHint = document.getElementById('breathHint');
+
+breathBtn.addEventListener('mousedown', startBreath);
+breathBtn.addEventListener('touchstart', startBreath);
+breathBtn.addEventListener('mouseup', stopBreath);
+breathBtn.addEventListener('touchend', stopBreath);
+
+function startBreath(e) {
+  e.preventDefault();
+  breathHint.textContent = '吸气...';
+  playSound(300, 1);
+}
+function stopBreath() {
+  breathCount++;
+  breathHint.textContent = `呼气... 第${breathCount}次`;
+  playSound(400, 1);
+  if (breathCount >= 5) {
+    breathHint.textContent = '「今天的声音，慢慢变小了。」';
+  }
+}
+
+
+const reflectionDialog = document.getElementById('reflectionDialog');
+document.addEventListener('keydown', e => {
+ if (document.getElementById('chapterMenu')?.open || reflectionDialog.open || e.target.closest('button, input')) return;
+ if (e.key==='ArrowDown' || e.key==='PageDown') {e.preventDefault();goToSlide(currentSlide+1);}
+ if (e.key==='ArrowUp' || e.key==='PageUp') {e.preventDefault();goToSlide(currentSlide-1);}
+});
+
+window.addEventListener('blur', () => { stopAlarm(); stopWalk(); stopDrag(); });
+document.addEventListener('touchcancel', () => { stopAlarm(); stopWalk(); stopDrag(); });
+
+// 衣柜两张原图以淡入淡出切换，保留用户自主开合。
+const wardrobeButton = document.getElementById('wardrobeToggle');
+const wardrobeSlide = document.querySelector('.wardrobe-slide');
+wardrobeButton.addEventListener('click', () => {
+ const open = wardrobeSlide.classList.toggle('wardrobe-is-open');
+ wardrobeButton.setAttribute('aria-expanded', String(open));
+ document.getElementById('wardrobeOpen').setAttribute('aria-hidden', String(!open));
+ wardrobeButton.textContent = open ? '合上衣柜 ↶' : '打开衣柜 ↗';
+ document.getElementById('wardrobeLine1').textContent = open ? '有些衣服的标签，会让我不舒服。' : '出门前，我要先选好衣服。';
+ document.getElementById('wardrobeLine2').textContent = open ? '让我慢慢选一件，穿着舒服的。' : '穿在身上的感觉，对我很重要。';
+ document.getElementById('wardrobeHint').textContent = open ? '选好了，就向上滑动出门吧。' : '点一下，打开我的衣柜。';
+});
+const wardrobePreload = new Image(); wardrobePreload.src = 'assets/wardrobe-open.webp';
+
+
+// 起床V3独立场景，共用旧声音入口与翻页框架。
+let wakeOpen=false, wakeAlarmOff=false;
+function syncWakeSound(){if(window.WakeV3)window.WakeV3.syncSound();}
+
+function makeExplorer({index,role,image,kind}) {
+ const slide=slides[index];slide.classList.add('has-perspective');
+ const panel=document.createElement('section');panel.className='reverse-scene wake-world explore-world '+kind+'-world';panel.id=kind+'World';panel.inert=true;panel.setAttribute('aria-hidden','true');panel.setAttribute('aria-label',role+'视角，探索'+(kind==='class'?'课堂':'课间')+'场景');
+ panel.innerHTML=`<img class="wake-bg" src="assets/${image}" alt="${role}与孩子处在同一个生活场景中。">
+ <div class="perspective-label">${role}视角</div>
+ <button type="button" class="wake-restart">重新看看</button>
+ <div class="wake-quiet" hidden></div>
+ <button type="button" class="wake-spot explore-first"><span></span></button>
+ <button type="button" class="wake-spot explore-second" hidden><span></span></button>
+ <div class="wake-caption" aria-live="polite" aria-atomic="true"><p class="wake-speaker">${role}心里的话</p><p class="explore-thought"></p><p class="explore-guide" style="font-size:13px;line-height:1.6;margin-top:11px;color:#fff2d4"></p></div>
+ <button type="button" class="wake-action" hidden></button>`;
+ const toggle=document.createElement('button');toggle.type='button';toggle.className='perspective-toggle';toggle.textContent='换到'+role+'的视角 ↻';toggle.setAttribute('aria-controls',panel.id);toggle.setAttribute('aria-expanded','false');
+ slide.append(panel,toggle);
+ const query=selector=>panel.querySelector(selector);
+ const result={panel,slide,toggle,first:query('.explore-first'),second:query('.explore-second'),action:query('.wake-action'),status:query('.wake-quiet'),onReset:()=>{},onEnter:()=>{}};
+ result.say=(thought,guide)=>{query('.explore-thought').textContent=thought;query('.explore-guide').textContent=guide;};
+ result.label=(el,label)=>{el.querySelector('span').textContent=label;el.setAttribute('aria-label',label);};
+ result.position=()=>{
+  const w=panel.clientWidth,h=panel.clientHeight;if(!w||!h)return;const scale=Math.max(w/941,h/1672),ox=(w-941*scale)/2,oy=(h-1672*scale)/2;
+  [result.first,result.second].forEach(el=>{if(!el.dataset.x)return;el.style.left=Math.max(38,Math.min(w-38,ox+Number(el.dataset.x)*941*scale))+'px';el.style.top=Math.max(123,Math.min(h-150,oy+Number(el.dataset.y)*1672*scale))+'px';});
+ };
+ result.locate=(el,x,y)=>{el.dataset.x=x;el.dataset.y=y;result.position();};
+ toggle.addEventListener('click',()=>{
+  stopAlarm();stopWalk();stopDrag();const open=slide.classList.toggle('is-reversed');panel.inert=!open;panel.setAttribute('aria-hidden',String(!open));toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'回到孩子的故事 ↶':'换到'+role+'的视角 ↻';
+  [...slide.children].forEach(el=>{if(el!==panel&&el!==toggle&&!el.classList.contains('time-tag'))el.inert=open;});
+  if(open){result.position();result.onEnter();}
+ });
+ query('.wake-restart').addEventListener('click',()=>result.onReset());new ResizeObserver(result.position).observe(panel);
+ return result;
+}
+const classExplorer=makeExplorer({index:5,role:'老师',image:'reverse-class.webp',kind:'class'});
+const classMurmurs=document.createElement('div');classMurmurs.className='class-murmurs';classMurmurs.setAttribute('aria-hidden','true');classMurmurs.innerHTML='<span>翻书声</span><span>椅子声</span><span>风扇声</span>';classExplorer.panel.append(classMurmurs);
+const classLine=document.createElement('div');classLine.className='scene-line';classLine.hidden=true;classExplorer.panel.append(classLine);
+let classStep=0;
+classExplorer.onReset=()=>{
+ classStep=0;classExplorer.panel.classList.remove('is-quieter','is-book-stage');classExplorer.first.hidden=false;classExplorer.second.hidden=true;classExplorer.action.hidden=true;classExplorer.status.hidden=true;classLine.hidden=true;
+ classExplorer.first.classList.remove('is-seen');classExplorer.second.classList.remove('is-seen');
+ classExplorer.locate(classExplorer.first,.23,.26);classExplorer.locate(classExplorer.second,.47,.71);
+ classExplorer.label(classExplorer.first,'留意周围');classExplorer.label(classExplorer.second,'看看书页');
+ classExplorer.say('刚才的话，他听清了吗？','点点周围的声音线索。');
+};
+classExplorer.first.addEventListener('click',()=>{
+ classStep=1;classExplorer.first.classList.add('is-seen');classExplorer.action.hidden=false;classExplorer.action.textContent='让周围的声音轻一点';
+ classExplorer.say('几种声音同时出现，我的指令可能没有被听清。','先试着减少一种干扰，看看画面有什么变化。');
+});
+classExplorer.second.addEventListener('click',()=>{
+ classStep=3;classExplorer.second.classList.add('is-seen');classExplorer.action.hidden=false;classExplorer.action.textContent='把指令分开说';
+ classExplorer.say('接下来，一次只说一件事。','我们一起看这一页。');
+});
+classExplorer.action.addEventListener('click',()=>{
+ if(classStep===1){
+  classStep=2;classExplorer.panel.classList.add('is-quieter','is-book-stage');classExplorer.first.hidden=true;classExplorer.action.hidden=true;classExplorer.second.hidden=false;
+  classExplorer.say('少一点干扰，再把提示说清楚。','点点我们之间的书页。');
+ }else if(classStep===3){
+  classStep=4;classExplorer.second.hidden=true;classExplorer.panel.classList.remove('is-book-stage');classLine.textContent='老师：“先翻到这一页。”';classLine.hidden=false;
+  classExplorer.say('先翻到这一页。','留一点时间，再确认需要。');classExplorer.action.textContent='留时间，确认一下';
+ }else if(classStep===4){
+  classStep=5;classLine.textContent='老师：“需要我再说一次吗？”';classExplorer.action.hidden=true;
+  classExplorer.say('我说清楚了，也可以再等一等。','听听他还需要什么帮助。');
+ }
+});
+classExplorer.onReset();
+const peerExplorer=makeExplorer({index:7,role:'同学',image:'reverse-break.webp',kind:'peer'});
+const peerResponse=document.createElement('div');peerResponse.className='scene-response';peerResponse.hidden=true;peerExplorer.panel.append(peerResponse);
+let peerStep=0,peerWaitTimer=null;
+peerExplorer.onReset=()=>{
+ clearTimeout(peerWaitTimer);peerStep=0;peerExplorer.first.hidden=false;peerExplorer.second.hidden=true;peerExplorer.action.hidden=true;peerExplorer.status.hidden=true;peerResponse.hidden=true;
+ peerExplorer.first.classList.remove('is-seen');peerExplorer.second.classList.remove('is-seen');
+ peerExplorer.locate(peerExplorer.first,.89,.31);peerExplorer.locate(peerExplorer.second,.55,.36);
+ peerExplorer.label(peerExplorer.first,'看看他们在玩什么');peerExplorer.label(peerExplorer.second,'看看他的回应');
+ peerExplorer.say('他站在旁边。我想邀请他，又不知道他愿不愿意。','先点点操场上的球，看看我们在玩什么。');
+};
+peerExplorer.first.addEventListener('click',()=>{
+ peerStep=1;peerExplorer.first.classList.add('is-seen');peerExplorer.action.hidden=false;peerExplorer.action.textContent='问：你想一起传球吗？';
+ peerExplorer.say('我们在传球。我可以把邀请说具体，让他知道会做什么。','发出邀请之后，留一点时间给他回应。');
+});
+peerExplorer.action.addEventListener('click',()=>{
+ if(peerStep===1){
+  peerStep=2;peerExplorer.first.hidden=true;peerExplorer.action.hidden=true;peerExplorer.status.hidden=false;peerExplorer.status.textContent='邀请已经发出 · 等一会儿';
+  peerResponse.hidden=false;peerResponse.textContent='同学：“你想一起传球吗？”';
+  peerExplorer.say('我已经问过了。先等等，不急着再问一遍。','你可以停留片刻，也可以随时回到故事。');
+  clearTimeout(peerWaitTimer);peerWaitTimer=setTimeout(()=>{
+   if(peerStep!==2)return;peerStep=3;peerExplorer.status.hidden=true;peerExplorer.second.hidden=false;peerResponse.hidden=true;
+   peerExplorer.say('先把决定的空间留给他。','点点他，听听他现在的想法。');
+  },2000);
+ }else if(peerStep===4){
+  peerStep=5;peerExplorer.action.hidden=true;peerResponse.textContent='同学：“好，你可以先看看。”';
+  peerExplorer.say('邀请仍然在，他可以按自己的节奏决定。','愿意加入和暂时旁观，都可以被尊重。');
+ }
+});
+peerExplorer.second.addEventListener('click',()=>{
+ peerStep=4;peerExplorer.second.hidden=true;peerResponse.hidden=false;peerResponse.textContent='孩子：“我想先看看。”';peerExplorer.action.hidden=false;peerExplorer.action.textContent='好，你可以先看看';
+ peerExplorer.say('他告诉了我自己的选择。','这一次，我可以接受他的回答，而不是再催他加入。');
+});
+peerExplorer.onReset();
+
+// 初始化
+goToSlide(0);
+</script>
+<script src="scene-audio.js?v=sound-card"></script>
+<script src="wake-v3.js?v=staged-perspective"></script>
+<script src="morning.js?v=staged-perspective"></script>
+<script src="help-card-content.js?v=road-object"></script>
+<script src="help-cards.js?v=layout-4"></script>
+<script src="story-episodes.js?v=handoff-1"></script>
+<script src="story-polish.js?v=expressions-cards-2"></script>
+<script src="story-flow.js?v=left-stack"></script>
+<script src="integration.js?v=expressions-cards-2"></script>
+<script src="opening.js?v=review-1"></script>
+</body>
+</html>

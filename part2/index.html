@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>不是一个人的世界 · 互动绘本</title><link rel="icon" href="data:,"><style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{background:#e8e3d9;font-family:"Microsoft YaHei",sans-serif}.stage{position:relative;margin:auto;width:min(100vw,520px,56.25dvh);height:100dvh;overflow:hidden;background:#d8c9ac;touch-action:none}.world{position:absolute;inset:0}.page{position:absolute;inset:0;overflow:hidden;transition:transform .8s cubic-bezier(.22,.7,.25,1)}.page[data-page="1"]{transform:translateY(100%)}.page[data-page="2"]{transform:none;opacity:0;pointer-events:none;transition:opacity 1s ease}.stage[data-current="2"] .page[data-page="2"]{pointer-events:auto}.art{pointer-events:none;user-select:none;position:absolute;inset:0;width:100%;height:100%;object-fit:fill}.shade{position:absolute;inset:70% 0 0;background:linear-gradient(transparent,#2820158a);pointer-events:none}.tag{position:absolute;left:16px;top:18px;background:#e8b04a;color:white;border-radius:20px;padding:7px 13px;font-size:13px}.speech{position:absolute;top:9.5%;left:22%;padding:13px 18px;border-radius:22px;background:#fffdf5f2;color:#584837;font-size:clamp(15px,2.25vh,20px);white-space:nowrap;box-shadow:0 4px 15px #62512b20;animation:appear .6s .6s both}.speech:after{content:"";position:absolute;bottom:-13px;left:47%;width:20px;height:22px;background:#fffdf5;clip-path:polygon(0 0,100% 0,20% 100%)}.thought{position:absolute;left:20px;right:20px;bottom:80px;color:#fff;font-size:clamp(17px,2.3vh,21px);line-height:1.8;text-shadow:0 2px 8px #0009;margin:0;pointer-events:none}.arrival-thought{animation:appear 1s 1.3s both}.hint{position:absolute;bottom:28px;right:20px;left:16px;text-align:left;color:white;font-size:clamp(11px,1.8vh,14px);line-height:1.6;text-shadow:0 2px 6px #0009;margin:0;pointer-events:none}.arrival-hint{animation:appear .8s 2.2s both}@keyframes appear{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.food{position:absolute;border:0;background:transparent;border-radius:20px;cursor:zoom-in;touch-action:manipulation}.food:focus-visible{outline:3px solid #fff;outline-offset:2px}.food[data-food="sauce"]{left:14%;top:37%;width:32%;height:10%}.food[data-food="greens"]{left:50%;top:37%;width:27%;height:10%}.food[data-food="rice"]{left:14%;top:49%;width:63%;height:12%}.food.viewed:after{content:"·";position:absolute;right:5px;top:0;color:#fff;font-size:30px;text-shadow:0 1px 4px #0008}.detail{position:absolute;inset:0;z-index:10;overflow:hidden;background:#bb986e}.detail[hidden]{display:none}.close{position:absolute;top:18px;right:16px;z-index:2;border:1px solid #fff6;border-radius:20px;background:#fffef2e8;color:#65513a;padding:10px 15px;font:13px inherit;cursor:pointer}.detail .art{transform-origin:50% 50%;transform:translate(var(--dx),var(--dy)) scale(2);transition:transform .7s ease}.detail .thought{animation:appear .7s .35s both}.detail .shade{inset:65% 0 0}.stage.shaking .world{animation:overwhelmed .2s linear 10}.stage.shaking:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 100px #45322966;z-index:20}@keyframes overwhelmed{0%,100%{transform:translateX(0)}25%{transform:translateX(-12px)}75%{transform:translateX(12px)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.third-hint{bottom:94px;left:20px;right:20px}.perspective-btn{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);padding:11px 30px;border:1px solid #fff9;border-radius:24px;background:#fffaf0ed;color:#65513a;font-family:inherit;font-size:16px;white-space:nowrap;cursor:pointer;box-shadow:0 4px 16px #49331c25}.perspective-btn:active,.perspective-btn.pressed{background:#e8b04a;color:#fff}.perspective-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}.page[data-page="2"] .third-hint,.page[data-page="2"] .perspective-btn{opacity:0}.stage[data-current="2"] .third-hint{animation:appear .8s .35s both}.stage[data-current="2"] .perspective-btn{animation:buttonAppear .8s .65s both}@keyframes buttonAppear{from{opacity:0;transform:translate(-50%,15px)}to{opacity:1;transform:translate(-50%,0)}}
+
+.third-hint{font-size:clamp(17px,2.3vh,21px)}
+.page[data-page="3"]{transform:none;opacity:0;pointer-events:none;transition:opacity 1s ease}
+.stage[data-current="3"] .page[data-page="3"]{pointer-events:auto}
+.discover-hint{font-size:clamp(17px,2.3vh,21px);bottom:32px;opacity:0}
+.stage[data-current="3"] .discover-hint{animation:appear .9s .4s both}
+.clue{position:absolute;width:34px;height:34px;transform:translate(-50%,-50%);padding:0;border:0;border-radius:50%;background:transparent;box-shadow:none;cursor:pointer;z-index:2;touch-action:manipulation}
+.clue::before{content:"";position:absolute;inset:10px;border:2px solid #fff;border-radius:50%;background:#e8b04a;box-shadow:0 0 0 3px #ffffff77,0 0 12px #e8b04a;animation:blink 1.3s ease-in-out infinite}@keyframes blink{0%,100%{opacity:.95;transform:scale(1)}50%{opacity:.3;transform:scale(.72)}}
+.clue[data-clue="hands"]{left:60%;top:27%}
+.clue[data-clue="face"]{left:47%;top:33%}
+.clue[data-clue="food"]{left:58%;top:44%}
+.clue-label{position:absolute;left:50%;bottom:38px;transform:translateX(-50%) translateY(7px);white-space:nowrap;padding:7px 12px;border-radius:16px;background:#fffdf4f2;color:#574538;box-shadow:0 2px 12px #4d392833;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.clue.selected .clue-label{opacity:1;transform:translateX(-50%) translateY(0)}
+.clue:focus-visible{outline:3px solid #fff;outline-offset:7px}
+
+.page[data-page="4"]{z-index:4;transform:none;opacity:0;pointer-events:none;transition:opacity 1s ease}
+.stage[data-current="4"] .page[data-page="4"]{pointer-events:auto}
+.help-btn{position:absolute;left:50%;bottom:26px;z-index:3;transform:translateX(-50%);padding:11px 28px;border:1px solid #fff9;border-radius:24px;background:#fffaf0ed;color:#65513a;font:16px "Microsoft YaHei",sans-serif;white-space:nowrap;cursor:pointer;box-shadow:0 4px 16px #49331c25;animation:helpAppear .6s both}
+.help-btn[hidden]{display:none}
+.help-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.stage.all-clues .discover-hint{bottom:86px}
+@keyframes helpAppear{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+
+.quiz{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:18px;background:#3e30244d}
+.quiz[hidden]{display:none}.quiz-card{width:100%;max-width:430px;padding:24px 18px 20px;border:1px solid #fff9;border-radius:20px;background:#fffdf5f5;color:#574538;box-shadow:0 12px 40px #3f2d2655;animation:quizAppear .55s both}
+.quiz-title{font-size:clamp(19px,2.6vh,23px);line-height:1.5;margin:0 0 18px;text-align:center}
+.quiz-option{display:flex;align-items:center;gap:9px;width:100%;min-height:59px;margin:9px 0;padding:8px 10px;border:1px solid #dbcbb1;border-radius:12px;background:#fffaf0;color:#574538;text-align:left;font:clamp(13px,1.9vh,16px) "Microsoft YaHei",sans-serif;cursor:pointer}
+.quiz-option:hover{background:#fff3d9}.quiz-option:focus-visible{outline:3px solid #e8b04a}.quiz-option .answer{flex:1}.quiz-option .result-icon{font-size:24px;font-weight:bold;line-height:1}.quiz-option .feedback-img{width:48px;height:48px;object-fit:contain;flex:none}
+.quiz-option .result-icon[hidden],.quiz-option .feedback-img[hidden]{display:none}.quiz-option.wrong{border-color:#d47971;background:#fff1ee}.quiz-option.wrong .result-icon{color:#c84c4c}.quiz-option.correct{border-color:#68a474;background:#edf9ec}.quiz-option.correct .result-icon{color:#2b984d}.quiz-option.shake-once{animation:wrongShake .55s ease-in-out 1}
+@keyframes wrongShake{0%,100%{transform:translateX(0)}18%,58%{transform:translateX(-7px)}38%,78%{transform:translateX(7px)}}@keyframes quizAppear{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}@media(prefers-reduced-motion:reduce){.quiz-option.shake-once{animation:none}}
+</style><link rel="stylesheet" href="help-card.css"><link rel="stylesheet" href="collection.css"><link rel="stylesheet" href="storybook-theme.css"><link rel="stylesheet" href="ambient-audio.css"><link rel="stylesheet" href="playground.css?v=mobile-full"><link rel="stylesheet" href="thought-font.css"><link rel="stylesheet" href="playground-third.css"><link rel="stylesheet" href="playground-observer.css"><link rel="stylesheet" href="playground-final.css"><link rel="stylesheet" href="reading-corner.css"><link rel="stylesheet" href="bus-home.css"><link rel="stylesheet" href="night-bedroom.css"><link rel="stylesheet" href="epilogue.css?v=review-1"><link rel="stylesheet" href="../help-card-size.css?v=review-1"><link rel="stylesheet" href="scene-handoff.css?v=1"><link rel="stylesheet" href="../chapters.css?v=mobile-full"><script src="../chapters.js?v=delivery-jump"></script><link rel="stylesheet" href="../final-reading.css?v=wakeup-caption"><script src="../story-music.js"></script></head><body><main class="stage" id="stage" aria-label="不是一个人的世界 · 互动绘本"><div class="world">
+<section class="page" data-page="0" aria-label="拿到午餐"><img class="art" src="assets/lunch-receive.png" alt="食堂阿姨把午餐递给孩子"><div class="shade"></div><div class="speech">快去吃吧孩子</div><p class="thought arrival-thought">今天的饭端到我手里了</p><p class="hint arrival-hint">任意点击屏幕寻找位置吃饭</p></section>
+<section class="page" data-page="1" aria-label="坐下吃饭" inert><img class="art" src="assets/lunch-table.png" alt="孩子坐在餐桌前，面前的餐盘里是带汁的菜、青菜和米饭，双手放在膝上"><div class="shade"></div><button class="food" data-food="sauce" aria-label="查看带汁的菜"></button><button class="food" data-food="greens" aria-label="查看青菜"></button><button class="food" data-food="rice" aria-label="查看米饭"></button><p class="thought" id="tableThought" aria-live="polite">我坐下了。先看看今天的饭菜。</p><p class="hint" id="tableHint">点击不同菜品来听他的心声</p></section>
+<section class="page" data-page="2" aria-label="孩子坐在餐桌前" inert><img class="art" src="assets/lunch-after.png" alt="孩子低头坐在餐盘前，双手放在膝上，食堂阿姨正在旁边擦桌子"><div class="shade"></div><p class="hint third-hint">这个孩子好像遇到了什么困难</p><button class="perspective-btn" id="perspectiveBtn" type="button">↻ 换个角度 · 食堂阿姨</button></section>
+<section class="page" data-page="3" aria-label="从孩子正面看午餐" inert><img class="art" src="assets/lunch-perspective.png" alt="孩子面对餐盘，双手靠近头部，神情紧张，饭菜还没有吃"><div class="shade"></div><button class="clue" data-clue="hands" aria-label="观察孩子的手：抓耳挠腮"><span class="clue-label">抓耳挠腮</span></button><button class="clue" data-clue="face" aria-label="观察孩子的脸：神情紧张"><span class="clue-label">神情紧张</span></button><button class="clue" data-clue="food" aria-label="观察饭菜：一口未动"><span class="clue-label">一口未动</span></button><p class="hint discover-hint">轻点画面，看看他的反应</p><button class="help-btn" id="helpBtn" type="button" hidden>前往帮助</button></section>
+<section class="page" data-page="4" aria-label="阿姨前来帮助" inert><img class="art" src="assets/lunch-help.png" alt="食堂阿姨蹲在孩子身边，轻声关切，孩子抬头看向她，餐盘仍在面前"><div class="quiz" id="quiz" role="group" aria-label="帮助孩子选择做法" hidden><div class="quiz-card"><h2 class="quiz-title">这时候，你会怎么办？</h2><button class="quiz-option" data-choice="A" type="button"><span class="answer">A. 大声训斥他挑食</span><span class="result-icon" hidden aria-hidden="true">✕</span><img class="feedback-img" src="assets/child-wrong.png" alt="孩子难受的表情" hidden></button><button class="quiz-option" data-choice="B" type="button"><span class="answer"><b class="option-letter">B.</b> 直接拿勺子喂他</span><span class="result-icon" hidden aria-hidden="true">✕</span><img class="feedback-img" src="assets/child-wrong.png" alt="孩子难受的表情" hidden></button><button class="quiz-option" data-choice="C" type="button"><span class="answer">C. 帮他更换掉食物</span><span class="result-icon" hidden aria-hidden="true">✓</span><img class="feedback-img" src="assets/child-correct.png" alt="孩子开心的表情" hidden></button></div></div></section>
+<section class="page" data-page="5" aria-label="餐食更换" inert><img class="art" src="assets/lunch-before-replace.png" alt="原来的餐盘，米饭、带汁的菜和青菜"><img class="art replacement-art" src="assets/lunch-replaced.png" alt="更换后的餐盘，米饭、糖醋排骨和青椒炒土豆丝"><i class="sparkle s1" aria-hidden="true"></i><i class="sparkle s2" aria-hidden="true"></i><i class="sparkle s3" aria-hidden="true"></i></section>
+<section class="page" data-page="6" aria-label="孩子吃上熟悉的饭菜" inert><img class="art" src="assets/lunch-eating.png" alt="孩子微笑着用勺子吃米饭，面前是熟悉的饭菜"><div class="shade"></div><button class="next-scene-btn" id="nextSceneBtn" type="button">轻点继续</button><p class="thought after-thought">这下都是我熟悉的口味了</p></section>
+<section class="page playground-page" data-page="7" aria-label="课间操场" inert>
+ <div class="pg-root" id="pgRoot" data-state="intro">
+  <div class="pg-canvas" id="pgCanvas">
+   <div class="pg-scene pg-intro-scene" id="pgIntro">
+    <img class="pg-bg" src="assets/playground-intro-bg.png" alt="低头看向跑道与草坪交界，脚尖在画面下方">
+    <img class="pg-intro-ball-shadow" id="pgIntroShadow" src="assets/playground-intro-shadow.png" alt="">
+    <button class="pg-intro-ball" id="pgIntroBall" type="button" aria-label="点击脚边的球，抬头看操场" disabled><img src="assets/playground-intro-ball.png" alt="黄色和白色的球"></button>
+    <div class="pg-intro-ui"><p class="pg-narration pg-intro-narration" id="pgIntroNarration">一个球滚到了我的脚边。</p><p class="pg-tip" id="pgIntroTip">点击球，向右看看</p></div>
+   </div>
+   <div class="pg-scene pg-play-scene" id="pgPlay" aria-hidden="true">
+    <img class="pg-bg" src="assets/playground-bg.png" alt="阳光下的学校操场空镜">
+    <div class="pg-layer far-shadows" id="pgFarShadows"></div>
+    <div class="pg-layer far-characters" id="pgFarCharacters"></div>
+    <div class="pg-layer passing-shadows" id="pgPassingShadows"></div>
+    <div class="pg-layer passing-ball-shadow" id="pgPassShadowLayer"></div>
+    <div class="pg-layer passing-characters" id="pgPassingCharacters"></div>
+    <div class="pg-layer passing-ball" id="pgPassBallLayer"></div>
+    <div class="pg-layer foreground-shadows" id="pgFrontShadows"></div>
+    <div class="pg-layer foreground-runners" id="pgFrontCharacters"></div>
+    <button class="pg-approach-cue" id="pgApproachCue" type="button" aria-label="走向玩球的同学" disabled><span class="pg-approach-dot" aria-hidden="true"></span><span class="pg-approach-label">走过去</span></button>
+    <div class="pg-layer playground-ui" id="pgUi"><p class="pg-narration pg-play-narration" aria-live="polite"><span class="pg-initial-line">他们都在一起玩。</span><span class="pg-initial-line">我也想过去。</span><span class="pg-next-line">我也想和他们一起玩皮球。</span></p><p class="pg-tip pg-play-tip" id="pgPlayTip">点点同学，看看他们在玩什么</p></div>
+   </div>
+   
+  </div>
+ </div>
+</section>
+<section class="page pg-third-page" data-page="8" aria-label="站在操场同学面前，不知道怎么开口" inert>
+ <div class="pg-scene-depth" id="pgSceneDepth"><div class="pg-scene-shake" id="pgSceneShake">
+  <img class="art pg-third-art" src="assets/playground-third-bg.png" alt="操场上两个同学自然地看向主人公，男孩抱着黄色皮球">
+  <div class="pg-third-background-children" aria-hidden="true">
+   <span class="pg-third-child-shadow pg-third-shadow-one"></span><span class="pg-third-child-shadow pg-third-shadow-two"></span>
+   <span class="pg-third-child pg-third-child-one"></span><span class="pg-third-child pg-third-child-two"></span>
+  </div>
+ </div></div>
+ <div class="pg-pressure-overlay" id="pgPressureOverlay" aria-hidden="true"></div>
+ <div class="pg-chaos-lines" aria-hidden="true"></div>
+ <div class="pg-third-dialogue pg-third-dialogue-one" id="pgClassmateDialogue">怎么了同学？</div>
+ <div class="pg-third-dialogue pg-third-dialogue-two" id="pgProtagonistDialogue" aria-label="那个..."><span aria-hidden="true">那</span><span aria-hidden="true">个</span><span aria-hidden="true">.</span><span aria-hidden="true">.</span><span aria-hidden="true">.</span></div>
+ <div class="pg-mind-fragments" id="pgMindFragments" aria-label="主人公没有说出口的想法">
+  <div class="pg-mind-fragment pg-fragment-1">我可以和你们一起玩吗？</div>
+  <div class="pg-mind-fragment pg-fragment-2">要先叫他们的名字吗？</div>
+  <div class="pg-mind-fragment pg-fragment-3">可是我不知道他们叫什么。</div>
+  <div class="pg-mind-fragment pg-fragment-4">现在说话会不会打断他们？</div>
+  <div class="pg-mind-fragment pg-fragment-5">你们在玩什么？</div>
+  <div class="pg-mind-fragment pg-fragment-6">如果他们没有听见怎么办？</div>
+  <div class="pg-mind-fragment pg-fragment-7">如果我说错了呢？</div>
+  <div class="pg-mind-fragment pg-fragment-8">到底应该先说哪一句？</div>
+ </div>
+ <button class="pg-third-hands" id="pgThirdHands" type="button" aria-label="点击自己的双手" disabled><img src="assets/playground-hands.png" alt="主人公停在身前的双手"></button>
+ <div class="pg-regulation-zone" id="pgRegulationZone" aria-label="跟随光点左右摆手三次" role="group" tabindex="0"><svg class="pg-regulation-arc" viewBox="0 0 300 90" preserveAspectRatio="none" aria-hidden="true"><path d="M15 72 Q150 5 285 72"/></svg><span class="pg-regulation-light" aria-hidden="true"></span><span class="pg-regulation-tip" id="pgRegulationTip">跟随光点，左右摆手 · 0/3</span></div>
+ <p class="pg-hands-hint" id="pgHandsHint">点一点双手，让它动一动</p>
+ <p class="thought pg-third-thought" id="pgThirdThought" aria-live="polite">我该怎么说？<br>好多句话挤在一起，可我一句也说不出来。</p>
+</section>
+<section class="page pg-observer-page" data-page="9" aria-label="操场旁同学看到主人公摆手" inert>
+ <div class="pg-observer-picture"><img src="assets/playground-observer-bg.png" alt="主人公低头看双手，两位玩球同学和三位前景同学看向他"><span class="pg-observer-motion pg-motion-hands" aria-hidden="true"></span><span class="pg-observer-motion pg-motion-ballboy" aria-hidden="true"></span><span class="pg-observer-motion pg-motion-ballgirl" aria-hidden="true"></span><span class="pg-observer-motion pg-motion-peer-a" aria-hidden="true"></span><span class="pg-observer-motion pg-motion-peer-b" aria-hidden="true"></span><span class="pg-observer-motion pg-motion-peer-c" aria-hidden="true"></span></div>
+ <div class="pg-observer-speech pg-observer-speech-a">他怎么一直在做奇怪的动作？</div><div class="pg-observer-speech pg-observer-speech-b">看起来好奇怪啊。</div><div class="pg-observer-speech pg-observer-speech-c">快离他远一点。</div>
+ <button class="pg-observer-label" type="button" aria-label="切换视角 · 身边的同学" disabled>↻ 换个角度 · 身边的同学</button>
+</section>
+<section class="page pg-peer-pov-page" data-page="10" aria-label="身边同学的第一视角" inert>
+ <img class="art pg-peer-third-hold" src="assets/playground-bg.png" alt="第三幕画面接入前的操场背景">
+ <div class="pg-peer-pov-scene"><div class="pg-peer-pov-original"><img class="art" src="assets/playground-peer-pov.png" alt="从身边同学的视角看见主人公站在操场上望着双手，皮球停在一旁"><span class="pg-peer-pov-hand-motion" aria-hidden="true"></span></div><img class="art pg-peer-pov-relaxed" src="assets/playground-peer-relaxed.png" alt="主人公略微抬头看向同学，神态渐渐放松，黄色皮球停在一旁"><span class="pg-peer-relaxed-breath" aria-hidden="true"></span></div>
+ <div class="pg-peer-quiz" id="pgPeerQuiz" role="group" aria-label="这时候，你会怎么做？">
+  <div class="pg-peer-quiz-card">
+   <h2 class="pg-peer-quiz-title">这时候，你会怎么做？</h2>
+   <button class="pg-peer-option" data-peer-choice="A" type="button"><span class="pg-peer-letter">A</span><span class="pg-peer-answer">和其他同学一样离他远点</span><span class="pg-peer-result" aria-hidden="true"></span><img class="pg-peer-feedback" src="assets/playground-choice-wrong.png" alt="男孩难受的表情"></button>
+   <button class="pg-peer-option" data-peer-choice="B" type="button"><span class="pg-peer-letter">B</span><span class="pg-peer-answer">和他说话，了解他的真实想法</span><span class="pg-peer-result" aria-hidden="true"></span><img class="pg-peer-feedback" src="assets/playground-choice-right.png" alt="男孩开心的表情"></button>
+   <button class="pg-peer-option" data-peer-choice="C" type="button"><span class="pg-peer-letter">C</span><span class="pg-peer-answer">不先了解情况，直接转头向班主任告状</span><span class="pg-peer-result" aria-hidden="true"></span><img class="pg-peer-feedback" src="assets/playground-choice-wrong.png" alt="男孩难受的表情"></button>
+  </div>
+ </div>
+ <div class="pg-peer-followup-dialogue" id="pgPeerFollowupDialogue" aria-live="polite" aria-hidden="true">你是想和我们一起玩吗？</div>
+ <div class="pg-peer-followup-dialogue pg-peer-second-dialogue" id="pgPeerSecondDialogue" aria-live="polite" aria-hidden="true">没关系，不用怕，下次直接说就好。</div>
+</section>
+<section class="page pg-final-page" data-page="11" aria-label="三个人一起玩球" inert>
+ <div class="pg-final-scene">
+  <img class="art pg-final-base" src="assets/playground-final-original.png" alt="主人公和两位同学在操场上一起玩球">
+  <img class="art pg-final-ball-erase" src="assets/playground-final-ballless.png" alt="" aria-hidden="true">
+  <span class="pg-final-character pg-final-protagonist" aria-hidden="true"></span>
+  <span class="pg-final-character pg-final-protagonist-hands" aria-hidden="true"></span>
+  <span class="pg-final-character pg-final-protagonist-head" aria-hidden="true"></span>
+  <span class="pg-final-character pg-final-middle" aria-hidden="true"></span>
+  <span class="pg-final-character pg-final-middle-hands" aria-hidden="true"></span>
+  <span class="pg-final-character pg-final-girl" aria-hidden="true"></span>
+  <span class="pg-final-character pg-final-girl-head" aria-hidden="true"></span>
+  <span class="pg-final-character pg-final-ponytail" aria-hidden="true"></span>
+  <span class="pg-final-ball-shadow" aria-hidden="true"></span>
+  <img class="pg-final-ball" src="assets/playground-final-ball.png" alt="黄色皮球在同学之间缓慢滚动">
+ </div>
+ <button class="next-scene-btn pg-final-next-btn" id="pgFinalNextBtn" type="button" disabled>轻点继续</button>
+ <p class="pg-final-thought" aria-live="polite"><span class="pg-final-thought-one">我还没有完全学会怎么开始。</span><span class="pg-final-thought-two">但这一次，有人愿意等我。</span></p>
+</section>
+<section class="page reading-corner-page" data-page="12" aria-label="他的角落：窗边阅读角" inert>
+ <div class="reading-corner-scene">
+  <img class="art reading-corner-art" src="assets/reading-corner-intro.png" alt="阳光透过窗边的树叶照在阅读角，桌上放着一本反复读过的书">
+  <span class="reading-corner-curtain" aria-hidden="true"></span>
+  <span class="reading-corner-leaves reading-corner-leaves-left" aria-hidden="true"></span>
+  <span class="reading-corner-leaves reading-corner-leaves-right" aria-hidden="true"></span>
+ </div>
+ <p class="reading-corner-thought" aria-live="polite"><span class="reading-corner-thought-one">这是我的地方。</span><span class="reading-corner-thought-two">这本书，我看了好多好多遍。</span></p>
+ <div class="reading-interests" aria-label="阅读角里喜欢的东西">
+  <button class="reading-bubble reading-bubble-bird" data-interest="bird" type="button" aria-label="看看窗边的小鸟"><img src="assets/reading-bird.png" alt=""></button>
+  <button class="reading-bubble reading-bubble-petals" data-interest="petals" type="button" aria-label="看看花瓣"><img src="assets/reading-petals.png" alt=""></button>
+  <button class="reading-bubble reading-bubble-pencils" data-interest="pencils" type="button" aria-label="看看彩色铅笔"><img src="assets/reading-pencils.png" alt=""></button>
+  <button class="reading-bubble reading-bubble-book" data-interest="book" type="button" aria-label="看看绘本"><img src="assets/reading-book.png" alt=""></button>
+ </div>
+ <div class="reading-effects" aria-hidden="true">
+  <button class="reading-appeared-bird" type="button" aria-label="看看窗台上的小鸟" disabled><span class="reading-bird-sprite" aria-hidden="true"></span></button>
+  <div class="reading-petal-field" aria-label="缓缓飘落的花瓣"></div>
+  <span class="reading-pencil-effect"><img src="assets/reading-pencils.png" alt=""><img src="assets/reading-pencils.png" alt=""><img src="assets/reading-pencils.png" alt=""></span>
+  <span class="reading-book-glow"></span>
+ </div>
+ <div class="reading-object-focus" aria-hidden="true">
+  <span class="reading-repair reading-repair-book"></span>
+  <span class="reading-focus-shade"></span>
+  <span class="reading-focus-item reading-focus-book"><img src="assets/reading-book.png" alt=""><img class="reading-turn-page" src="assets/reading-book.png" alt=""></span>
+  <span class="reading-focus-item reading-focus-pencils"><img src="assets/reading-pencils.png" alt=""></span>
+ </div>
+ <p class="reading-second-thought" aria-live="polite"><span>这里有很多我喜欢的东西。</span><span class="reading-second-hint">点一点，看看它们吧。</span></p>
+ <p class="reading-response-thought" aria-live="polite"></p>
+ <div class="pg-peer-quiz reading-question" role="group" aria-label="他为什么喜欢待在这个角落？">
+  <div class="pg-peer-quiz-card">
+   <h2 class="pg-peer-quiz-title">他为什么喜欢待在这个角落？</h2>
+   <button class="pg-peer-option reading-option" data-reading-choice="A" type="button"><span class="pg-peer-letter">A</span><span class="pg-peer-answer">因为他不愿意和任何人相处</span><span class="pg-peer-result" aria-hidden="true"></span><img class="pg-peer-feedback" src="assets/playground-choice-wrong.png" alt=""></button>
+   <button class="pg-peer-option reading-option" data-reading-choice="B" type="button"><span class="pg-peer-letter">B</span><span class="pg-peer-answer">因为熟悉的环境和兴趣能帮助他恢复、专注</span><span class="pg-peer-result" aria-hidden="true"></span><img class="pg-peer-feedback" src="assets/playground-choice-right.png" alt=""></button>
+   <button class="pg-peer-option reading-option" data-reading-choice="C" type="button"><span class="pg-peer-letter">C</span><span class="pg-peer-answer">应该马上把他叫回热闹的人群</span><span class="pg-peer-result" aria-hidden="true"></span><img class="pg-peer-feedback" src="assets/playground-choice-wrong.png" alt=""></button>
+  </div>
+ </div>
+ <div class="reading-ending" aria-label="窗边阅读角的安静时刻" aria-hidden="true">
+  <img class="art reading-ending-art" src="assets/reading-corner-ending.png" alt="主人公安静地在窗边观察绘本和小鸟">
+  <span class="reading-ending-curtain" aria-hidden="true"></span>
+  <span class="reading-ending-bird" aria-hidden="true"></span>
+  <span class="reading-ending-sunlight" aria-hidden="true"></span>
+  <span class="reading-ending-petal" aria-hidden="true"></span>
+ </div>
+ <div class="reading-ending-ui" aria-hidden="true">
+  <p class="reading-ending-thought" aria-live="polite"><span class="reading-ending-thought-one">不是所有时候，我都要追上外面的声音。</span><span class="reading-ending-thought-two">有时候，安静地待在喜欢的地方，也很好。</span></p>
+  <button class="next-scene-btn reading-ending-next" id="readingEndingNext" type="button" disabled>轻点继续</button>
+ </div>
+</section>
+<section class="page bus-home-page" data-page="13" aria-label="回家：安静的公交车" inert>
+ <img class="art bus-home-art" src="assets/bus-home.png" alt="夕阳下，主人公坐在公交车里，安静地望向窗外">
+ <span class="bus-breath-vignette" aria-hidden="true"></span>
+ <span class="bus-breath-pulse" aria-hidden="true"></span>
+ <span class="bus-warmth" aria-hidden="true"></span>
+ <div class="bus-home-ui">
+  <button class="bus-action-button bus-companion-button" id="busCompanionButton" type="button" disabled>陪他坐一会儿</button>
+  <button class="bus-action-button bus-breath-button" id="busBreathButton" type="button" aria-label="长按深呼吸，完成三次" disabled><span>深呼吸</span><span class="bus-hold-caption">长按至进度条走完 · 0/3</span><span class="bus-hold-progress" aria-hidden="true"></span></button>
+  <button class="next-scene-btn bus-next-button" id="busNextButton" type="button" disabled>轻点继续</button>
+  <p class="bus-home-thought" aria-live="polite"><span class="bus-thought-one">回家的车来了。</span><span class="bus-thought-two">我想安静一会儿。</span><span class="bus-thought-noisy">公交车好嘈杂啊。</span><span class="bus-thought-final">世界终于安静下来了。</span></p>
+ </div>
+</section>
+<section class="page night-bedroom-page" data-page="14" aria-label="睡前：夜晚卧室" inert>
+ <img class="art night-bedroom-art" src="assets/night-bedroom.png" alt="夜晚的卧室里，主人公坐在床上，望向门口">
+ <span class="night-boy-lift" aria-hidden="true"><span class="night-boy-breath"></span></span>
+ <img class="art night-gaze-art" src="assets/night-bedroom-look-up.png" alt="" aria-hidden="true">
+ <span class="night-lamp-glow" aria-hidden="true"></span>
+ <span class="night-memory-foreground" aria-hidden="true"></span>
+ <span class="night-memory-dim" aria-hidden="true"></span>
+ <div class="night-memories" aria-label="脑海里的回忆">
+  <img class="night-memory night-memory-play" src="assets/night-memory-play.png" alt="回忆：在操场和同学玩球">
+  <img class="night-memory night-memory-wait" src="assets/night-memory-wait.png" alt="回忆：同学愿意等我">
+  <img class="night-memory night-memory-return" src="assets/night-memory-return.png" alt="回忆：我把球推回去">
+ </div>
+ <div class="night-words" aria-label="脑海里交错的词语">
+  <span class="night-word-slot word-today"><span class="night-word-card">今天</span></span>
+  <span class="night-word-slot word-recess"><span class="night-word-card">课间</span></span>
+  <span class="night-word-slot word-me"><span class="night-word-card">我</span></span>
+  <span class="night-word-slot word-friends"><span class="night-word-card">和同学</span></span>
+  <span class="night-word-slot word-together"><span class="night-word-card">一起</span></span>
+  <span class="night-word-slot word-ball"><span class="night-word-card">玩球</span></span>
+  <span class="night-word-slot word-wait"><span class="night-word-card">有人等我</span></span>
+  <span class="night-word-slot word-happy"><span class="night-word-card">很开心</span></span>
+  <span class="night-word-slot word-bird"><span class="night-word-card">小鸟</span></span>
+  <span class="night-word-slot word-pencils"><span class="night-word-card">彩铅</span></span>
+  <span class="night-word-slot word-bus"><span class="night-word-card">公交车</span></span>
+  <span class="night-word-slot word-moon"><span class="night-word-card">月亮</span></span>
+ </div>
+ <div class="night-bedroom-ui"><p class="night-bedroom-thought" aria-live="polite"><span class="night-thought-one">妈妈说了晚安。</span><span class="night-thought-two">可我还有一件开心的事，想告诉她。</span></p></div>
+ <div class="night-second-ui"><button class="next-scene-btn night-organize-button" id="nightOrganizeButton" type="button" disabled>帮他理一理</button><p class="night-second-thought" aria-live="polite"><span class="night-second-line night-second-line-one">我知道自己想说什么。</span><span class="night-second-line night-second-line-two">可是，那些词一下子全挤在了一起。</span></p></div>
+ <div class="night-sentence-builder" aria-label="整理想告诉妈妈的话">
+  <div class="night-sentence-row" data-row="1" aria-label="第一句的五个词语槽位"><span class="night-sentence-slot" data-word="今天" aria-label="第一个空槽"></span><span class="night-sentence-slot" data-word="我" aria-label="第二个空槽"></span><span class="night-sentence-slot" data-word="和同学" aria-label="第三个空槽"></span><span class="night-sentence-slot" data-word="一起" aria-label="第四个空槽"></span><span class="night-sentence-slot" data-word="玩球" aria-label="第五个空槽"></span></div>
+  <p class="night-sentence-result night-result-one" aria-live="polite">今天，我和同学一起玩球。</p>
+  <div class="night-sentence-row night-row-two" data-row="2" aria-label="第二句的两个词语槽位"><span class="night-sentence-slot" data-word="我" aria-label="第六个空槽"></span><span class="night-sentence-slot" data-word="很开心" aria-label="第七个空槽"></span></div>
+  <p class="night-sentence-result night-result-two" aria-live="polite">我很开心。</p>
+  <p class="night-after-sentence" aria-live="polite">还有人愿意理解我。</p>
+ </div>
+ <div class="night-word-tray" role="group" aria-label="待整理的词语"><p class="night-tray-hint">点选或拖动词卡，把想说的话拼起来</p><div class="night-tray-cards"><button class="night-tray-card" type="button" data-word="今天">今天</button><button class="night-tray-card" type="button" data-word="我">我</button><button class="night-tray-card" type="button" data-word="和同学">和同学</button><button class="night-tray-card" type="button" data-word="一起">一起</button><button class="night-tray-card" type="button" data-word="玩球">玩球</button><button class="night-tray-card" type="button" data-word="我">我</button><button class="night-tray-card" type="button" data-word="很开心">很开心</button><button class="night-tray-card" type="button" data-word="小鸟">小鸟</button><button class="night-tray-card" type="button" data-word="彩铅">彩铅</button><button class="night-tray-card" type="button" data-word="公交车">公交车</button><button class="night-tray-card" type="button" data-word="月亮">月亮</button></div></div>
+ <div class="pg-peer-quiz night-question" role="group" aria-label="当他明明有话，却一时说不出来时，可以怎么帮助他？">
+  <div class="pg-peer-quiz-card">
+   <h2 class="pg-peer-quiz-title">当他明明有话，却一时说不出来时，可以怎么帮助他？</h2>
+   <button class="pg-peer-option night-option" data-night-choice="A" type="button"><span class="pg-peer-letter">A</span><span class="pg-peer-answer">给他整理和回应的时间，也允许他用词卡、画画或稍后再说</span><span class="pg-peer-result" aria-hidden="true"></span><img class="pg-peer-feedback" src="assets/playground-choice-right.png" alt=""></button>
+   <button class="pg-peer-option night-option" data-night-choice="B" type="button"><span class="pg-peer-letter">B</span><span class="pg-peer-answer">直接替他说完，告诉他这件事没什么好说的</span><span class="pg-peer-result" aria-hidden="true"></span><img class="pg-peer-feedback" src="assets/playground-choice-wrong.png" alt=""></button>
+   <button class="pg-peer-option night-option" data-night-choice="C" type="button"><span class="pg-peer-letter">C</span><span class="pg-peer-answer">连续追问，让他马上把话说清楚</span><span class="pg-peer-result" aria-hidden="true"></span><img class="pg-peer-feedback" src="assets/playground-choice-wrong.png" alt=""></button>
+  </div>
+ </div>
+ <img class="art night-ending-art" src="assets/night-bedroom-ending.png" alt="主人公睡在床上，闹钟旁放着画有同学和黄色皮球的小画">
+ <span class="night-ending-lamp-dim" aria-hidden="true"></span>
+ <span class="night-ending-fade" aria-hidden="true"></span>
+ <div class="night-ending-ui" aria-live="polite"><p class="night-ending-thought"><span class="night-ending-line night-ending-line-one">今天没说出口的话，</span><span class="night-ending-line night-ending-line-two">明天也可以慢慢说。</span></p></div>
+ <div class="night-epilogue-copy" aria-live="polite"><span>这只是他的一天。</span><span>也是许多理解，刚刚开始的一天。</span></div>
+</section>
+<section class="page ep-page" data-page="15" aria-label="今天的帮帮卡" inert>
+ <div class="ep-scroll">
+  <div class="ep-hero"><div class="ep-box" aria-hidden="true"><span class="ep-box-lid"></span><span class="ep-box-glow"></span><span class="ep-box-body"><svg viewBox="0 0 48 40" aria-hidden="true"><rect x="9" y="5" width="23" height="29" rx="3"/><path d="M16 13h17v21H16m20-18 4 2v18H21"/></svg></span></div><div class="ep-memory-field" aria-hidden="true"></div><div class="ep-opening-copy" aria-live="polite"><span>我们收集到的，不是标准答案。</span><span>是多理解他一点的方法。</span></div></div>
+  <div class="ep-wall-heading"><h2>今天收集到的帮帮卡</h2><p>点开任意一张，再看看他的感受。</p></div>
+  <div class="ep-card-wall" aria-label="九张帮帮卡"></div>
+  <div class="ep-footer"><p>他不需要每一次都表现得和别人一样。</p><p>有时候，他只是需要更清楚的提示、更多一点时间，</p><p>以及一个愿意先听一听的人。</p><p class="ep-final-line">理解，不是替他决定，而是让他的感受有位置。</p><button class="ep-welfare-button" type="button">前往公益网站，了解更多</button><small>将在新页面打开相关公益科普内容</small><p class="ep-welfare-notice" role="status" aria-live="polite"></p><nav class="ep-replay-actions" aria-label="重读作品"><a class="ep-replay-link" href="../index.html?scene=cover">再看一遍</a></nav></div>
+ </div>
+</section>
+<section class="detail" id="detail" role="dialog" aria-modal="true" aria-label="靠近查看食物" hidden><img class="art" src="assets/lunch-table.png" alt="餐盘食物的近景"><div class="shade"></div><button class="close" id="close">返回餐盘 ×</button><div class="food-name" id="foodName" aria-live="polite"></div><p class="thought" id="detailThought"></p><p class="hint">点击空白处，返回餐盘</p></section>
+</div></main><script>
+const stage=document.getElementById('stage'),pages=[...document.querySelectorAll('.page')],detail=document.getElementById('detail'),closeButton=document.getElementById('close'),seen=new Set();let current=0,finished=false,activeFood=null,startY=null,startX=null,moved=false,transitioning=false,shakeTimer=null;
+const foods={sauce:{text:'这个菜，我不熟悉它的味道。\n我不想吃。',x:'40%',y:'10%'},greens:{text:'菜叶上也沾着汁。\n我不知道吃起来是什么感觉。',x:'-27%',y:'10%'},rice:{text:'米饭旁边也有菜汁。\n我想先等一会儿。',x:'10%',y:'-18%'}};
+function go(n){if(document.querySelector('.help-card-overlay:not([hidden]), .ep-modal:not([hidden]), #chapterMenu[open]'))return;if(n<0||n>=pages.length||transitioning||!detail.hidden)return;if(current===9&&n===10&&!window.playgroundObserver?.advanceRequested)return;if(shakeTimer!==null){clearTimeout(shakeTimer);shakeTimer=null;stage.classList.remove('shaking');finished=false;}const fading=true;if(current===4&&n!==4){clearTimeout(quizTimer);quiz.hidden=true;}const leavingPlayground=current===7&&n!==7;if(leavingPlayground)window.playgroundScene?.leave();if(current===8&&n!==8){if(n===9)setTimeout(()=>window.playgroundThird?.leave(),800);else window.playgroundThird?.leave();}if(current===9&&n!==9){if(n===10)setTimeout(()=>window.playgroundObserver?.leave(),800);else window.playgroundObserver?.leave();}if(current===10&&n!==10){if(n===11)setTimeout(()=>window.playgroundPeer?.leave(),700);else window.playgroundPeer?.leave();}if(current===11&&n!==11){if(n===12)setTimeout(()=>window.playgroundFinal?.leave(),800);else window.playgroundFinal?.leave();}if(current===12&&n!==12){if(n===13)setTimeout(()=>window.readingCorner?.leave(),800);else window.readingCorner?.leave()}const returningToLunch=current>=7&&n<7;current=n;transitioning=true;pages.forEach((p,i)=>{if(i>=2){p.style.opacity=n>=i?'1':'0';}else{p.style.transform='none';p.style.opacity=i===0?'1':n>=1?'1':'0';}p.inert=i!==n});stage.dataset.current=String(n);if(returningToLunch)resumeRestaurantAfterPlayground();if(n===7)window.playgroundScene?.enter();else if(n===8)window.playgroundThird?.enter();else if(n===9)window.playgroundObserver?.enter();else if(n===10)window.playgroundPeer?.enter();else if(n===11)window.playgroundFinal?.enter();else if(n===12)window.readingCorner?.enter();else updateAmbientToggle();if(n===4){resetQuiz();quizTimer=setTimeout(()=>{if(current===4)quiz.hidden=false},950)}setTimeout(()=>transitioning=false,fading?1050:850)}
+function swipeChapter(direction){
+ if(transitioning||!detail.hidden||!helpCardOverlay.hidden||document.getElementById('chapterMenu')?.open)return;
+ const chapters=[0,7,12,13,14,15];
+ const position=chapters.findLastIndex(page=>page<=current);
+ if(direction<0&&position===0){location.href='../index.html?scene=class';return;}
+ const target=chapters[position+direction];
+ if(target!==undefined)go(target);
+}
+function sit(){if(current<pages.length-1)go(current+1)}
+function openFood(key){if(current!==1||transitioning||stage.classList.contains('shaking'))return;activeFood=key;seen.add(key);const food=foods[key];detail.dataset.food=key;document.getElementById('foodName').textContent={sauce:'红烧鸡块',greens:'青菜',rice:'白米饭'}[key];detail.style.setProperty('--dx',food.x);detail.style.setProperty('--dy',food.y);document.getElementById('detailThought').innerText=food.text;detail.hidden=false;pages[1].inert=true;closeButton.focus();document.querySelector(`[data-food="${key}"]`).classList.add('viewed')}
+function closeFood(){if(detail.hidden)return;detail.hidden=true;detail.removeAttribute('data-food');document.getElementById('foodName').textContent='';pages[1].inert=false;document.querySelector(`[data-food="${activeFood}"]`).focus();if(seen.size===3&&!finished){finished=true;document.getElementById('tableThought').textContent='我还没准备好。现在，我一点也不想吃。';document.getElementById('tableHint').textContent='';stage.classList.add('shaking');shakeTimer=setTimeout(()=>{shakeTimer=null;stage.classList.remove('shaking');if(current===1)go(2)},2000)}}
+stage.addEventListener('pointerdown',e=>{startY=e.target.closest('button,a,input,textarea,select,[role=dialog]')?null:e.clientY;startX=e.clientX;moved=false});stage.addEventListener('pointermove',e=>{if(startY!==null&&Math.hypot(e.clientX-startX,e.clientY-startY)>12)moved=true});stage.addEventListener('pointerup',e=>{if(startY!==null&&detail.hidden){const dy=startY-e.clientY,dx=startX-e.clientX;if(Math.abs(dy)>45&&Math.abs(dy)>Math.abs(dx)){moved=true;swipeChapter(dy>0?1:-1)}}startY=null});stage.addEventListener('pointercancel',()=>{startY=null;moved=true});
+stage.addEventListener('click',e=>{if(moved||transitioning)return;if(current===0){sit();return}if(!detail.hidden){closeFood();return}const btn=e.target.closest('[data-food]');if(btn)openFood(btn.dataset.food)});
+stage.addEventListener('wheel',e=>{if(!detail.hidden)return;if(Math.abs(e.deltaY)>25)swipeChapter(e.deltaY>0?1:-1)},{passive:true});document.addEventListener('keydown',e=>{if(document.querySelector('.help-card-overlay:not([hidden]), .ep-modal:not([hidden]), #chapterMenu[open]'))return;if(detail.hidden){if(['ArrowDown','PageDown'].includes(e.key)||(current===0&&['Enter',' '].includes(e.key))){e.preventDefault();sit()}else if(current>0&&['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(current-1)}}if(e.key==='Escape')closeFood();if(!detail.hidden&&e.key==='Tab'){e.preventDefault();closeButton.focus()}});
+document.getElementById('nextSceneBtn').addEventListener('click',event=>{event.stopPropagation();go(7)});
+document.getElementById('perspectiveBtn').addEventListener('click',e=>{e.stopPropagation();const btn=e.currentTarget;btn.classList.add('pressed');setTimeout(()=>btn.classList.remove('pressed'),250);go(3);});
+const foundClues=new Set();
+document.querySelectorAll('.clue').forEach(button=>button.addEventListener('click',event=>{
+  event.stopPropagation();
+  if(current!==3||transitioning)return;
+  foundClues.add(button.dataset.clue);
+  document.querySelectorAll('.clue').forEach(item=>item.classList.remove('selected'));
+  button.classList.add('selected');
+  if(foundClues.size===3){stage.classList.add('all-clues');document.getElementById('helpBtn').hidden=false;}
+}));
+document.getElementById('helpBtn').addEventListener('click',event=>{event.stopPropagation();go(4);});
+const quiz=document.getElementById('quiz');let quizTimer=null,quizSolved=false,quizAudio=null;
+function resetQuiz(){quiz.hidden=true;quiz.classList.remove('help-card-source-quiz');quizSolved=false;document.querySelectorAll('.quiz-option').forEach(option=>{option.disabled=false;option.classList.remove('wrong','correct','shake-once');option.querySelectorAll('.result-icon,.feedback-img').forEach(el=>el.hidden=true)})}
+function playQuizSound(correct){if(ambientMuted)return;try{const Context=window.AudioContext||window.webkitAudioContext;if(!Context)return;quizAudio??=new Context();if(quizAudio.state==='suspended')quizAudio.resume();const now=quizAudio.currentTime;const notes=correct?[620,780,980]:[460,300];notes.forEach((frequency,index)=>{const start=now+index*.16,osc=quizAudio.createOscillator(),gain=quizAudio.createGain();osc.type=correct?'sine':'triangle';osc.frequency.setValueAtTime(frequency,start);osc.connect(gain);gain.connect(storyAudioOutput(quizAudio));gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(.12,start+.015);gain.gain.exponentialRampToValueAtTime(.0001,start+.2);osc.start(start);osc.stop(start+.21)})}catch(error){console.warn('音效播放失败',error)}}
+document.querySelectorAll('.quiz-option').forEach(option=>option.addEventListener('click',event=>{event.stopPropagation();if(quizSolved)return;const correct=option.dataset.choice==='C';option.classList.remove('wrong','correct','shake-once');void option.offsetWidth;option.classList.add(correct?'correct':'wrong');if(!correct)option.classList.add('shake-once');option.querySelectorAll('.result-icon,.feedback-img').forEach(el=>el.hidden=false);playQuizSound(correct);if(correct){quizSolved=true;document.querySelectorAll('.quiz-option').forEach(item=>item.disabled=true)}}));
+stage.dataset.current='0';
+</script><script src="help-card.js?v=clear-card"></script><script src="collection.js?v=toolbar-card"></script><script src="ambient-audio.js?v=music-bridge"></script><script src="playground.js?v=mobile-full"></script><script src="playground-third.js"></script><script src="playground-observer.js"></script><script src="playground-peer.js"></script><script src="playground-final.js"></script><script src="reading-corner.js"></script><script src="bus-home.js?v=breath-4"></script><script src="night-bedroom.js"></script><script src="../help-card-content.js?v=road-object"></script><script src="epilogue.js?v=clear-card"></script></body></html>

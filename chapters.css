@@ -1,0 +1,168 @@
+/* Shared masthead controls for both halves of the story. */
+:root { --story-frame-width:min(100vw,520px,56.25dvh); }
+body { --story-control-edge:max(12px,calc((100vw - var(--story-frame-width)) / 2 + 12px)); }
+@media (max-width:600px) and (orientation:portrait) {
+ body:has(#stage) { --story-frame-width:100vw; }
+}
+body .chapters-toggle,
+body #soundToggle,
+body #ambientToggle {
+ position:fixed;top:max(14px,env(safe-area-inset-top));left:auto;
+ z-index:110;transform:none;width:auto;min-height:40px;padding:0 8px;
+ border:0;border-radius:0;box-shadow:none;background:none;
+ color:#3f5548;text-shadow:0 1px 4px #fffdf5,0 0 5px #fffdf5;
+ font:14px/1 "ZCOOL KuaiLe","Microsoft YaHei",sans-serif;
+ white-space:nowrap;cursor:pointer;
+}
+body .chapters-toggle {left:var(--story-control-edge);right:auto;}
+body #soundToggle,body #ambientToggle {right:var(--story-control-edge);}
+body :is(.chapters-toggle,#soundToggle,#ambientToggle):focus-visible {
+ outline:2px solid #59715c;outline-offset:0;border-radius:8px;
+}
+#chapterMenu {
+ box-sizing:border-box;width:min(340px,calc(100vw - 36px));max-height:82dvh;
+ margin:auto;padding:20px;border:1px solid #ded0b6;border-radius:23px;
+ background:#fffaf0;color:#435a4c;font-family:"ZCOOL KuaiLe",sans-serif;
+}
+#chapterMenu::backdrop {background:#272b266e}
+#chapterMenu header {display:flex;align-items:center;justify-content:space-between;gap:8px}
+#chapterMenu h2 {font-size:22px;margin:0}
+#chapterMenu header button {
+ min-width:42px;min-height:42px;border:1px solid #e2d8bd;
+ border-radius:12px;background:#f4efdf;color:#435a4c;font:23px/1 sans-serif;cursor:pointer;
+}
+#chapterMenu .chapter-list {position:relative;list-style:none;margin:12px 0 0;padding:0;}
+#chapterMenu .chapter-list::before {content:"";position:absolute;left:9.5px;top:22px;bottom:22px;width:1px;background:#9b9b82;}
+#chapterMenu li {margin:0;padding:0;}
+#chapterMenu li button {
+ position:relative;display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:10px;align-items:center;
+ width:100%;height:44px;padding:0 4px 0 0;border:0;background:none;color:#435a4c;
+ font:16px/1.4 "ZCOOL KuaiLe","Microsoft YaHei",sans-serif;text-align:left;cursor:pointer;
+}
+.chapter-dot {justify-self:center;box-sizing:border-box;width:6px;height:6px;border:1px solid #526b59;border-radius:50%;background:#fffaf0;}
+[aria-current="step"]>.chapter-dot {background:#526b59;}
+.chapter-time {text-align:right;font:13px/1.4 ui-monospace,monospace;font-variant-numeric:tabular-nums;}
+.chapter-start-label {
+ position:fixed;z-index:105;top:max(14px,env(safe-area-inset-top));
+ left:calc(var(--story-control-edge) + 54px);min-height:36px;
+ display:flex;align-items:center;margin:0;padding:0 9px;border:1px solid #fffaf0;
+ border-radius:12px;background:#fffaf0e0;color:#30473a;
+ font:14px/1.35 "ZCOOL KuaiLe","Microsoft YaHei",sans-serif;
+ opacity:0;transition:opacity 300ms ease;pointer-events:none;white-space:nowrap;
+}
+.chapter-start-label.is-visible {opacity:1;}
+@media(prefers-reduced-motion:reduce){.chapter-start-label{transition:none;}}
+.morning-cover .cover-title {
+  inset:clamp(96px,13.3dvh,120px) 26px auto;
+  --cover-title-size:clamp(23px,8vw,33px);
+  color:#4a3b2e;text-align:center;isolation:isolate;
+}
+.morning-cover .cover-title::before {
+  content:"";position:absolute;z-index:-1;inset:-15px -14px -17px;
+  background:radial-gradient(ellipse at center,#fff7e94d,transparent 77%);
+  pointer-events:none;
+}
+.morning-cover .cover-title h1 {
+  margin:0;font-size:var(--cover-title-size);line-height:1.2;
+  font-weight:400;letter-spacing:0;white-space:nowrap;
+  text-shadow:0 1px 3px #fff6e4a0;
+}
+.morning-cover .cover-title p {
+  margin:calc(var(--cover-title-size) * .6) 0 0;
+  color:#594a3c;opacity:1;font-size:calc(var(--cover-title-size) * .42);
+  line-height:1.45;letter-spacing:normal;
+}
+.cover-sound-tip {
+  position:absolute;z-index:12;left:0;right:0;
+  bottom:max(32px,calc(env(safe-area-inset-bottom) + 10px));
+  margin:0;text-align:center;font-size:12px;line-height:1.4;
+  color:#665d4f;text-shadow:0 1px 4px #fffaf1,0 0 5px #fffaf1;
+  pointer-events:none;
+}
+#stage .collected-card {top:auto;bottom:max(20px,env(safe-area-inset-bottom));left:20px;}
+/* Keep the chapter label above the full-screen scene artwork and motion layers. */
+.chapter-start-label {z-index:109;}
+
+/* The card wall scrolls beneath its own top inset, below the fixed controls. */
+body:has(#stage[data-current="15"])::before {
+ content:"";position:fixed;top:0;left:50%;transform:translateX(-50%);
+ width:var(--story-frame-width);
+ height:calc(max(14px,env(safe-area-inset-top)) + 44px);
+ background:linear-gradient(#f8f3e7 85%,#f8f3e700);
+ z-index:104;pointer-events:none;
+}
+#stage[data-current="15"] .ep-scroll {
+ margin-top:calc(max(14px,env(safe-area-inset-top)) + 44px);
+ height:calc(100% - max(14px,env(safe-area-inset-top)) - 44px);
+}
+body:has(#reflectionDialog.morning-choice[open]) :is(.help-trigger,.v3-learn),
+#stage[data-current="4"]:has(#quiz:not([hidden])) .collected-card,
+#stage[data-current="10"]:not(.playground-card-collected) .collected-card {
+ visibility:hidden;pointer-events:none;
+}
+#stage .collected-card {
+ min-height:38px;padding:8px 14px;border:1px solid #ded0b6;
+ border-radius:17px;background:#fffbedeb;color:#625b49;
+ font-size:13px;line-height:1.35;
+}
+#stage .collected-card svg {
+ display:inline-block;width:18px;height:18px;margin-right:5px;vertical-align:middle;
+ fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;
+}
+
+#chapterMenu {
+ background:repeating-linear-gradient(0deg,#d9c8a614 0 1px,transparent 1px 5px),#fff9eb;
+ border-color:#d4c5a4;box-shadow:0 16px 40px #42352638;
+}
+#chapterMenu header {padding-bottom:8px;border-bottom:1px solid #ded1b3;}
+#chapterMenu li button {border-radius:12px;padding-right:8px;}
+#chapterMenu li+li button .chapter-name {position:relative;}
+#chapterMenu li+li button .chapter-name::before {
+ content:"";position:absolute;left:0;right:-50px;top:-11px;border-top:1px dashed #cabd9e66;
+}
+#chapterMenu li button[aria-current="step"] {background:#e9eee0;}
+#chapterMenu .chapter-list::before {z-index:1;pointer-events:none;}
+#chapterMenu .chapter-dot {position:relative;z-index:2;}
+
+/* Align masthead information and navigation to the same left edge. */
+:root {--story-control-top:max(14px,env(safe-area-inset-top));}
+body .chapter-start-label {
+ top:var(--story-control-top);left:calc(var(--story-control-edge) + 8px);
+ min-height:25px;padding:0;border:0;border-radius:0;background:none;
+ color:#304238;text-shadow:0 1px 2px #fffaf0,0 0 6px #fffaf0,0 0 10px #fffaf0;
+ font-size:15px;
+}
+body:has(.chapter-start-label.is-visible) .chapters-toggle {
+ top:calc(var(--story-control-top) + 23px);
+}
+body .chapters-toggle {
+ font-size:13px;min-height:39px;
+}
+body #soundToggle,body #ambientToggle {font-size:13px;}
+body:has(#stage[data-current="15"])::before {
+ height:calc(var(--story-control-top) + 65px);
+}
+#stage[data-current="15"] .ep-scroll {
+ margin-top:calc(var(--story-control-top) + 65px);
+ height:calc(100% - var(--story-control-top) - 65px);
+}
+
+/* Keep the continuous timeline, with a quieter editorial hierarchy. */
+#chapterMenu {
+ width:min(344px,calc(100vw - 42px));padding:18px 18px 16px;border-radius:20px;
+ background:linear-gradient(150deg,#fffdf4,#f7eedb);color:#453b2e;
+}
+#chapterMenu header {padding:0 0 10px;border-bottom:1px solid #ded0b4;}
+#chapterMenu h2 {color:#4d604e;font-size:23px;font-weight:400;}
+#chapterMenu header button {border:0;background:transparent;color:#62584a;}
+#chapterMenu .chapter-list {margin-top:8px;}
+#chapterMenu .chapter-list::before {top:20px;bottom:20px;left:13px;background:#b3a78b;}
+#chapterMenu li button {
+ height:40px;min-height:40px;padding:0 11px 0 4px;
+ grid-template-columns:19px minmax(0,1fr) auto;gap:12px;
+ color:#453b2e;border-radius:9px;
+}
+#chapterMenu li+li button .chapter-name::before {display:none;}
+#chapterMenu .chapter-dot {border-color:#7e8b6e;}
+#chapterMenu li button[aria-current="step"] {background:#e6ebdc;color:#354737;}
+#chapterMenu .chapter-time {color:#6e6454;font-size:12px;}

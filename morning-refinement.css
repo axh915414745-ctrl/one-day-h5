@@ -1,0 +1,74 @@
+/* 与下午篇录屏对齐：小光点、简洁奶油色按钮、无框白字。 */
+.container{overflow:clip;}
+.morning-page{font-family:'PingFang SC','Microsoft YaHei',sans-serif;}
+.morning-page button,.morning-music{font-family:'PingFang SC','Microsoft YaHei',sans-serif;font-weight:500;}
+.morning-paper,.v3-footer button,.v3-reset,.v3-page-tab,.morning-footer button,.morning-music,.morning-enter,.morning-page .perspective-toggle,.morning-page .wake-action,.morning-page .wake-restart{
+ background:#fffbedeb;color:#625b49;border:0;border-radius:17px;box-shadow:0 2px 8px #453a2012;
+}
+.morning-paper::after,.v3-footer button::after,.v3-reset::after,.v3-page-tab::after,.morning-footer button::after,.morning-enter::after{display:none;}
+.morning-footer button:nth-child(2),.v3-footer button:nth-child(2),.morning-page.is-reversed .perspective-toggle{background:#fffbedeb;color:#625b49;border:0;}
+.morning-page button:focus-visible,.morning-music:focus-visible{outline:2px solid #fff7d1;outline-offset:4px;}
+.morning-page>.slide-text,.morning-page:not(.v3-wake)>.slide-text,.morning-road .slide-text,.v3-subtitle,.v3-caption,.v3-enter-cue,
+.morning-page .class-world .wake-caption,.morning-page .class-world.is-book-stage .wake-caption,.morning-page .class-world .scene-line{
+ background:none;border:0;border-radius:0;box-shadow:none;padding:0;color:#fffdf6;text-shadow:0 2px 6px #262c28ba,0 0 2px #262c2870;
+}
+.morning-page>.slide-text .hint,.morning-page:not(.v3-wake)>.slide-text .hint,.v3-subtitle .v3-small,.morning-page .class-world .explore-guide{color:#fffdf1!important;}
+.morning-page:not(.morning-cover):not(.v3-wake)::after{content:'';position:absolute;inset:60% 0 0;z-index:8;pointer-events:none;background:linear-gradient(transparent,#202b294f);}
+.morning-page>.slide-text,.v3-subtitle{left:24px;right:24px;font-size:18px;line-height:1.7;}
+.morning-page>.slide-text .dialogue{font-size:18px;}
+.v3-subtitle .v3-small{font:15px/1.7 'PingFang SC',sans-serif;}
+.morning-page>.slide-text .hint{font-size:12px;line-height:1.7;margin-top:9px;}
+.v3-caption{top:auto;bottom:158px;left:24px;right:24px;width:auto;min-height:54px;font:17px/1.8 'PingFang SC',sans-serif;}
+.v3-enter-cue{bottom:170px;font-size:16px;}
+.morning-page .class-world .wake-caption,.morning-page .class-world.is-book-stage .wake-caption{top:auto;bottom:205px;left:24px;right:24px;font-size:17px;line-height:1.7;}
+.morning-page .class-world .explore-guide{font-size:12px!important;line-height:1.6;}
+.morning-page .class-world .scene-line{top:auto;bottom:300px;left:24px;right:24px;font-size:16px;}
+.morning-page .class-world::after{background:linear-gradient(transparent 48%,#25302b7d);}
+.morning-page .class-world.is-book-stage::after{background:linear-gradient(transparent 48%,#25302b7d);}
+.v3-object-label,.wardrobe-pick span,.road-point span,.morning-page .wake-spot span,.intro-note .v3-object-label{
+ background:none;border:0;box-shadow:none;border-radius:0;padding:4px 0;color:#fffdf5;text-shadow:0 1px 5px #252b27e6;font:12px/1.5 'PingFang SC',sans-serif;white-space:nowrap;
+}
+.v3-spot,.morning-page .wake-spot,.wardrobe-pick,.road-point,.intro-note,.class-child-sound{
+ width:48px;height:48px;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;cursor:pointer;
+}
+.v3-spot::before,.morning-page .wake-spot::before,.wardrobe-pick::before,.road-point::before,.intro-note::before,.class-child-sound::before{
+ content:'';position:absolute;inset:19px;border:1px solid #fffde7;border-radius:50%;background:#fff4b9;box-shadow:0 0 0 5px #fff9dc36,0 0 10px #fff4b9a6;
+}
+.v3-spot::after,.morning-page .wake-spot::after,.wardrobe-pick::after,.road-point::after,.intro-note::after,.class-child-sound::after{
+ content:'';position:absolute;inset:11px;border:1px solid #fff5cfb3;border-radius:50%;animation:v3Breathe 2.7s ease-in-out infinite;pointer-events:none;
+}
+.v3-spot .v3-object-label,.morning-page .wake-spot span{top:46px;bottom:auto;}
+.v3-spot.v3-talk{background:none;border:0;}
+.v3-alarm::after{display:none;}
+.wardrobe-slide .wardrobe-toggle{background:none!important;border:0;box-shadow:none;color:#fffdf5;text-shadow:0 1px 5px #252b27e6;font-size:12px;}
+.wardrobe-slide .wardrobe-toggle::before{content:'';display:block;width:9px;height:9px;margin:0 auto 8px;background:#fff4b9;border:1px solid white;border-radius:50%;box-shadow:0 0 0 5px #fff9dc36,0 0 10px #fff4b9a6;animation:v3Breathe 2.7s ease-in-out infinite;}
+.wardrobe-pick span{top:49px;}
+.road-point span{bottom:49px;}
+.intro-note{animation:none;transform:translate(-50%,-50%);font-size:0!important;}
+.intro-note .v3-object-label{top:48px;font-size:12px;}
+.intro-note.is-heard::before{background:#dfe8d7;box-shadow:0 0 0 4px #e4eed62e;}
+.class-child-sound{transform:translate(-50%,-50%);transition:opacity .55s;}
+.class-child-sound span{position:absolute;left:50%;top:46px;transform:translateX(-50%);font:12px/1.5 'PingFang SC',sans-serif;white-space:nowrap;color:#fffdf5;text-shadow:0 1px 5px #252b27e6;}
+.class-child-sound.is-soft{transform:translate(-50%,-50%);opacity:.8;}
+.class-child-sound[data-level='1']{opacity:.6;}
+.class-child-sound[data-level='0']{opacity:.25;}
+.class-child-sound[data-level='0']::after{animation:none;opacity:0;}
+.class-child-sound[data-level='0']::before{box-shadow:none;background:#e9eddf;}
+.morning-page.is-reversed>.class-child-sound,.morning-page.is-reversed>.morning-footer{visibility:hidden;pointer-events:none;}
+.class-sound-replay{z-index:28;}
+.morning-page.is-reversed>.class-sound-replay{visibility:hidden;pointer-events:none;}
+.morning-page .class-murmurs span{background:none;border:0;box-shadow:none;color:#fff7e3;text-shadow:0 2px 5px #28352d;}
+.shirt-inspection .shirt-collar{background:#fffbeded;border:0;border-radius:16px;font-family:'PingFang SC',sans-serif;}
+.shirt-inspection .shirt-actions button{border:0;border-radius:16px;background:#fffbed;}
+.morning-knowledge .knowledge-close,.knowledge-back{border:0;border-radius:17px;background:#fffbed;}
+.knowledge-back{background:#eeeeda;}
+@media(max-height:650px){
+ .morning-page>.slide-text .dialogue,.v3-subtitle{font-size:16px;line-height:1.6;}
+ .v3-subtitle .v3-small{font-size:13px;}
+ .v3-caption{bottom:150px;font-size:15px;line-height:1.6;}
+ .v3-enter-cue{bottom:158px;font-size:14px;}
+ .morning-page .class-world .wake-caption,.morning-page .class-world.is-book-stage .wake-caption{top:auto;bottom:200px;font-size:15px;padding:0;}
+ .morning-page .class-world .scene-line{bottom:287px;font-size:14px;}
+ .class-child-sound span{font-size:11px;}
+}
+@media(prefers-reduced-motion:reduce){.morning-page *::before,.morning-page *::after{animation:none!important;}}

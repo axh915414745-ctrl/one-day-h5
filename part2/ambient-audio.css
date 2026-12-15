@@ -1,0 +1,4 @@
+.ambient-toggle{position:absolute;z-index:100;top:18px;right:16px;min-height:35px;padding:7px 11px;border:1px solid #dfcca6;border-radius:20px;background:#fffaf0e8;color:#66563e;font-size:13px;line-height:1.2;box-shadow:0 3px 10px #3d302820;cursor:pointer}
+.ambient-toggle:focus-visible{outline:3px solid #e8b04a;outline-offset:3px}
+.ambient-toggle[aria-pressed="true"]{background:#fff6de}
+.ambient-toggle:disabled{opacity:1;cursor:default}

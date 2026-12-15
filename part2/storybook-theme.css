@@ -1,0 +1,34 @@
+@font-face{font-family:"ZCOOL KuaiLe";src:url("fonts/ZCOOLKuaiLe-Regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+body,body *{font-family:"ZCOOL KuaiLe","Microsoft YaHei",sans-serif!important}
+.thought,.after-thought,.detail .thought{left:18px;right:18px;bottom:20px;width:auto;min-height:72px;margin:0;padding:16px 18px;border:1px dashed #c9b996;border-radius:18px;background:linear-gradient(135deg,#fffaf0f4,#fff7e5f0);box-shadow:0 7px 20px #42342128;color:#746249;font-size:clamp(19px,4.8vw,23px);font-weight:400;line-height:1.55;text-shadow:none;white-space:pre-line;text-align:left;pointer-events:none}
+.page[data-page="0"] .arrival-hint{bottom:109px}
+.page[data-page="1"] #tableHint{bottom:109px}
+.detail .hint{top:73px;bottom:auto;right:18px;left:18px;text-align:right}
+.perspective-btn{left:18px;right:18px;bottom:18px;width:auto;min-height:62px;transform:none;padding:13px 20px;border:2px solid #d6bb83;border-radius:24px;background:#fff6de;color:#69573f;font-size:clamp(17px,4.7vw,21px);box-shadow:0 4px 14px #49331c20}
+.perspective-btn::before{content:"";position:absolute;inset:6px;border:1px dashed #ceb990;border-radius:17px;pointer-events:none}
+.perspective-btn:active,.perspective-btn.pressed{background:#f3e6c6;color:#69573f}
+.stage[data-current="2"] .perspective-btn{animation:perspective-enter .8s .65s both}
+@keyframes perspective-enter{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.help-btn{left:18px;right:18px;bottom:18px;width:auto;min-height:62px;transform:none;padding:13px 20px;border:2px solid #d6bb83;border-radius:24px;background:#fff6de;color:#69573f;font-size:clamp(17px,4.7vw,21px);box-shadow:0 4px 14px #49331c20;animation:help-button-enter .6s both}
+.help-btn::before{content:"";position:absolute;inset:6px;border:1px dashed #ceb990;border-radius:17px;pointer-events:none}
+.help-btn:active{background:#f3e6c6}
+.stage.all-clues .discover-hint{bottom:96px}
+@keyframes help-button-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+.page[data-page="0"]{transform:none;opacity:1;transition:opacity 1s ease}
+.page[data-page="1"]{transform:none;opacity:0;transition:opacity 1s ease}
+.page[data-page="0"]{z-index:0}
+.page[data-page="1"]{z-index:1}
+.page[data-page="2"]{z-index:2}
+.page[data-page="3"]{z-index:3}
+.food-name{position:absolute;z-index:11;display:flex;align-items:center;justify-content:center;left:67%;top:31%;width:92px;height:92px;padding:10px;border:2px solid #d8b46c;border-radius:50%;background:#fff8e9ed;box-shadow:0 5px 18px #5b432d3b,inset 0 0 0 5px #ffffff80;color:#715a3e;font-size:clamp(17px,4.3vw,21px);line-height:1.25;text-align:center;pointer-events:none;animation:food-name-breathe 3.2s ease-in-out infinite}
+.detail[data-food="greens"] .food-name{left:13%;top:31%}
+.detail[data-food="rice"] .food-name{left:68%;top:42%}
+@keyframes food-name-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@media(prefers-reduced-motion:reduce){.food-name{animation:none}}
+.food-name{left:62%;width:104px;height:104px;font-size:clamp(16px,4vw,18px);white-space:nowrap}
+.detail[data-food="greens"] .food-name{left:11%}
+.detail[data-food="rice"] .food-name{left:62%}
+.stage.shaking .world{animation:head-sway .24s ease-in-out 8}
+.stage.shaking:after{box-shadow:none;background:radial-gradient(ellipse 115% 90% at 50% 45%,transparent 38%,rgba(0,0,0,.08) 65%,rgba(0,0,0,.34) 100%)}
+@keyframes head-sway{0%,100%{transform:translateX(0)}25%{transform:translateX(-12px)}75%{transform:translateX(12px)}}

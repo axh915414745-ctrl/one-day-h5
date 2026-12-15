@@ -1,0 +1,215 @@
+:root {
+ --caption-paper:#fff9e9ed;
+ --caption-ink:#42382d;
+ --caption-border:#ab9876;
+ --caption-size:15px;
+ --caption-leading:1.6;
+ --radius-card:16px;
+ --shadow-card:0 8px 24px rgba(0,0,0,.08);
+}
+/* Match narrative captions while preserving the scene-specific touch targets. */
+body #stage .page :is(.thought,.pg-hands-thought,.pg-final-thought,
+ .reading-corner-thought,.reading-second-thought,.reading-ending-thought,.reading-response-thought,
+ .bus-home-thought,.bus-thought-final,.night-bedroom-thought,.night-second-thought,.night-ending-thought),
+body #stage .detail .thought {
+ box-sizing:border-box;padding:9px 12px;min-height:0;
+ border:1px dashed var(--caption-border);border-radius:12px;
+ text-align:left;
+ font-size:var(--caption-size);line-height:var(--caption-leading);
+}
+body .morning-page>.slide-text,
+body .morning-page .v3-subtitle {left:24px;right:24px;width:auto;}
+body .morning-page :is(.slide-text,.v3-subtitle) :is(.dialogue,.v3-small,.hint) {
+ color:#fffdf5!important;font-size:var(--caption-size);
+ line-height:var(--caption-leading);text-shadow:0 1px 3px #241c14,0 1px 7px #241c14c9;
+}
+body .morning-page :is(.slide-text,.v3-subtitle) .hint {font-size:13px;}
+body #stage :is(.detail .thought,.page>.thought,.page>.pg-final-thought) {left:24px;right:24px;width:auto;}
+body #stage .page :is(.reading-corner-thought,.reading-second-thought,.night-bedroom-thought,.bus-home-thought)>span {
+ font-size:inherit;line-height:inherit;
+}
+body :is(#reflectionDialog.morning-help .help-face,#helpCard .card-face,.ep-modal .card-face) {
+ border-radius:var(--radius-card);box-shadow:var(--shadow-card);
+}
+body:has(.ep-modal:not([hidden])) :is(.chapters-toggle,.chapter-start-label,#ambientToggle) {
+ visibility:hidden;pointer-events:none;
+}
+body:has(.ep-modal:not([hidden]))::before {opacity:0;}
+body .ep-modal .ep-modal-close {
+ top:max(12px,env(safe-area-inset-top));right:14px;z-index:4;
+ width:44px;height:44px;border:1px solid #22352b;border-radius:50%;
+ background:#344d3f;color:#fffaf0;text-shadow:none;opacity:1;
+ font:26px/1 Arial,sans-serif!important;box-shadow:0 3px 10px #161e1980;
+}
+.ep-modal-close:focus-visible {outline:2px solid #fffaf0;outline-offset:3px;}
+/* Show the same audio control through the epilogue, clear it during a card modal. */
+body:not(:has(.ep-modal:not([hidden]))) #stage[data-current="15"] #ambientToggle {display:block!important;}
+body:has(#soundToggle[aria-pressed="false"]) .morning-page[data-crowd-state]:not([data-preface]) .slide-text::before {
+ display:block;color:#fffdf5;font-size:12px;margin-bottom:4px;
+}
+body:has(#soundToggle[aria-pressed="false"]) [data-crowd-state="1"] .slide-text::before {content:"人声 · 近";}
+body:has(#soundToggle[aria-pressed="false"]) [data-crowd-state="2"] .slide-text::before {content:"人声 · 渐远";}
+body:has(#soundToggle[aria-pressed="false"]) [data-crowd-state="3"] .slide-text::before {content:"人声 · 停止";}
+
+/* Narration stays in the bottom margin; action buttons retain their own space. */
+body .morning-page>.slide-text,
+body .morning-page .v3-subtitle {
+ top:auto;bottom:max(68px,calc(env(safe-area-inset-bottom) + 60px));
+ padding:6px 9px;
+}
+body .morning-page.has-perspective>.slide-text,
+body .morning-page .v3-subtitle {bottom:max(118px,calc(env(safe-area-inset-bottom) + 109px));}
+body .morning-page>.slide-text .dialogue {margin:0;}
+body #stage .page :is(.thought,.pg-hands-thought,.pg-final-thought,
+ .reading-corner-thought,.reading-second-thought,.reading-ending-thought,.reading-response-thought,
+ .bus-home-thought,.night-bedroom-thought,.night-second-thought,.night-ending-thought),
+body #stage .detail .thought {padding:7px 10px;font-size:15px;}
+body #stage .page :is(.pg-third-thought,.pg-hands-thought,.pg-final-thought) {
+ top:auto;bottom:20px;left:24px;right:24px;width:auto;
+}
+body #stage .bus-thought-final {
+ padding:0;min-height:0;border:0;background:none;color:inherit;
+ font-size:inherit;line-height:inherit;
+}
+body #stage .reading-ending-ui {left:20px;right:20px;bottom:20px;width:auto;}
+body #stage .reading-ending-next {
+ position:relative;inset:auto;display:block;margin:8px 0 0 auto;width:auto;
+ min-width:104px;min-height:42px;padding:9px 14px;
+ border:1px solid #ded0b6;border-radius:17px;background:#fffbed;color:#625b49;
+ font-size:14px;line-height:1.4;box-shadow:none;
+}
+body #stage .reading-ending-next::before {display:none;}
+body #stage .bus-hold-caption {font-size:12px;line-height:1.4;white-space:nowrap;}
+body:has(.night-bedroom-page.third-act) .chapter-start-label {opacity:0;}
+#reflectionDialog.morning-help .help-front .help-illustration,
+#helpCard .card-front .card-illustration,
+.ep-modal .card-front .card-illustration {mix-blend-mode:normal;}
+body #stage .bus-breath-button {
+ display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
+}
+body #stage .bus-hold-caption {
+ position:static;transform:none;padding:2px 6px;
+}
+body #stage .bus-home-page.breath-ready:not(.breath-three) .bus-breath-button {
+ transition:opacity .2s ease;visibility:visible;
+}
+
+body .morning-page.has-perspective>.slide-text {
+ bottom:max(99px,calc(env(safe-area-inset-bottom) + 88px));padding:5px 8px;
+}
+body .morning-page.story-finished.has-perspective>.slide-text {
+ bottom:max(106px,calc(env(safe-area-inset-bottom) + 96px));
+}
+body #stage:not([data-current="6"]):not([data-current="11"]) .collected-card {visibility:hidden;pointer-events:none;}
+body .morning-page.v3-wake .v3-subtitle {
+ background:none;border:0;box-shadow:none;padding:0;
+}
+body .morning-page.v3-wake .v3-subtitle :is(p,.v3-small) {
+ color:#fffdf5!important;text-shadow:0 1px 3px #241c14,0 1px 7px #241c14b0;
+}
+
+/* Decorate existing paper-backed captions without adding a new paper layer. */
+body #stage .page :is(.reading-corner-thought,.reading-second-thought,.reading-ending-thought,
+ .reading-response-thought,.bus-home-thought,.night-bedroom-thought,.night-second-thought,
+ .night-ending-thought,.pg-final-thought),
+body #stage .detail .thought {
+ outline:1px dotted #bba67a;
+ outline-offset:-4px;
+}
+body .wardrobe-slide>.slide-text {
+ background:none;border:0;box-shadow:none;padding:0;
+}
+body .wardrobe-slide #wardrobeHint {
+ color:#fffdf5!important;font-size:14px;line-height:1.5;
+ text-shadow:0 1px 2px #241c14,0 1px 6px #241c14,0 1px 10px #241c14;
+}
+body .wardrobe-slide .outfit-feedback {
+ background:none;border:0;box-shadow:none;color:#554630;
+}
+
+/* Keep close-up interactions clear of the fixed page controls. */
+body:has(#detail:not([hidden])) :is(.chapters-toggle,#ambientToggle,.chapter-start-label) {
+ visibility:hidden;pointer-events:none;
+}
+body #stage #detail > .thought {bottom:max(62px,calc(env(safe-area-inset-bottom) + 52px));}
+body #stage #detail > .hint {
+ top:auto;bottom:max(20px,env(safe-area-inset-bottom));
+ left:24px;right:24px;text-align:center;line-height:1.5;font-size:13px;
+ color:#fffdf5;text-shadow:0 1px 4px #241c14,0 1px 7px #241c14;
+}
+
+/* Reveal the center of the existing illustration and soften its paper edge. */
+#reflectionDialog.morning-help .help-front img[data-card-cutout]:not([data-card-cutout=""]):not([data-card-cutout="road-object"]),
+.ep-modal .card-front img[data-card-cutout]:not([data-card-cutout=""]):not([data-card-cutout="road-object"]),
+.ep-mini-card img[data-card-cutout]:not([data-card-cutout=""]):not([data-card-cutout="road-object"]) {
+ width:100%;height:100%;max-width:205px;min-height:0;
+ object-fit:cover;object-position:center 54%;
+ -webkit-mask-image:radial-gradient(ellipse at center,#000 48%,#000 55%,transparent 75%);
+ mask-image:radial-gradient(ellipse at center,#000 48%,#000 55%,transparent 75%);
+}
+#reflectionDialog.morning-help img[data-card-cutout="intro"],
+.ep-modal img[data-card-cutout="intro"],
+.ep-mini-card img[data-card-cutout="intro"] {object-position:center 58%;}
+.ep-mini-card img[data-card-cutout]:not([data-card-cutout=""]):not([data-card-cutout="road-object"]) {height:48%;max-width:78%;}
+.ep-replay-actions {display:flex;justify-content:flex-start;margin-top:10px;}
+.ep-replay-link {
+ display:inline-flex;align-items:center;min-height:42px;padding:0 14px;
+ color:#425b4c;background:#faf5e6;border:1px solid #cbbd9b;border-radius:14px;
+ font-size:14px;text-decoration:none;
+}
+.ep-replay-link:focus-visible {outline:2px solid #526b59;outline-offset:2px;}
+
+/* Keep secondary guidance lighter than narration and use one style for boxed controls. */
+body .morning-page :is(.slide-text,.v3-subtitle) :is(.dialogue,.v3-small),
+body #stage .page :is(.thought,.pg-final-thought,.reading-ending-thought,.night-bedroom-thought) {
+ font-size:15px;line-height:1.6;
+}
+body .morning-page>.slide-text .hint,
+body .morning-page>.slide-text :is(#wardrobeHint,#walkHint),
+body #stage .page :is(.hint,.night-tray-hint) {
+ font-size:13px;line-height:1.45;
+}
+body .morning-page :is(.episode-dot,.outfit-option) span,
+body #stage .page :is(.food,.clue) .clue-label {
+ font-size:12px;line-height:1.4;
+}
+body .morning-page .shirt-inspection :is(.outfit-feature,.shirt-actions button),
+body #stage .page :is(.reading-ending-next,.next-scene-btn) {
+ font-size:14px;line-height:1.4;
+}
+
+/* Paper belongs to the child's caption only. Guidance stays on the illustration. */
+body .morning-page.v3-wake .v3-subtitle > [data-story-visible="false"],
+body .paper-thought-scene > .slide-text > .dialogue[data-story-visible="false"] {
+ position:absolute;pointer-events:none;
+}
+body .v3-page-tab[hidden] {display:none!important;}
+body .paper-thought-scene:not(.is-reversed)::after,
+body .wardrobe-slide .wardrobe-shade {display:none;}
+body .morning-page.paper-thought-scene > .slide-text {
+ display:flex;flex-direction:column;gap:5px;
+ background:none;border:0;box-shadow:none;padding:0;
+ bottom:max(20px,calc(env(safe-area-inset-bottom) + 12px));
+}
+body .morning-page.paper-thought-scene:is(:where(:has(> .perspective-toggle:not([hidden]):not(.wardrobe-toggle))),.story-finished) > .slide-text {
+ bottom:max(79px,calc(env(safe-area-inset-bottom) + 67px));
+}
+body .morning-page.paper-thought-scene.story-finished.has-perspective > .slide-text {
+ bottom:max(128px,calc(env(safe-area-inset-bottom) + 116px));
+}
+body .morning-page.paper-thought-scene.is-reversed > .slide-text {display:none;}
+body .morning-page.paper-thought-scene > .slide-text > .hint {
+ order:-1;margin:0 0 0 4px;color:#fffdf5!important;
+ text-shadow:0 0 2px #241c14,0 1px 2px #241c14,0 1px 6px #241c14;
+}
+body .morning-page.paper-thought-scene > .slide-text > .dialogue {
+ position:relative;box-sizing:border-box;width:100%;
+ padding:8px 12px;background:#fff8e9;border:1px dashed #c8b897;border-radius:12px;
+ color:#5c4e3b!important;text-shadow:none;
+}
+body .morning-page.paper-thought-scene > .slide-text > .dialogue[data-story-visible="false"] {position:absolute;}
+body .paper-thought-scene > .slide-text > .dialogue > .story-ink {inset:8px 12px auto;}
+body .wardrobe-slide :is(#wardrobeToggle,.outfit-option > span:last-child) {
+ color:#fffdf5;
+ text-shadow:0 0 2px #241c14,0 1px 2px #241c14,0 1px 6px #241c14;
+}
